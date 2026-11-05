@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"><style>html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#f6f1e9;font-family:Manrope,system-ui,sans-serif;color:#2a211c;-webkit-font-smoothing:antialiased}a{color:#b4532f}a:hover{color:#2a211c}input,textarea,button{font-family:inherit}::selection{background:#b4532f;color:#fff}</style></helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(246,241,233,.96);border-bottom:1px solid #e9dfd0">
+  <div style="max-width:1280px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;gap:24px">
+    <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#2a211c">
+      <svg viewBox="24 24 82 54" style="width:40px;height:26px" aria-hidden="true"><path fill="#B4532F" d="M24 78L24 36C24 29.37 29.37 24 36 24C42.63 24 48 29.37 48 36L48 78ZM53 78L53 36C53 29.37 58.37 24 65 24C71.63 24 77 29.37 77 36L77 78ZM82 78L82 36C82 29.37 87.37 24 94 24C100.63 24 106 29.37 106 36L106 78Z"></path></svg>
+      <span style="display:flex;flex-direction:column;line-height:1"><span style="font:600 24px/1 Newsreader,serif">EffeBi</span><span style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#5a4d44;margin-top:3px">Amministrazioni Condominiali</span></span>
+    </a>
+    <nav style="margin-left:auto;display:flex;gap:clamp(14px,2vw,28px);white-space:nowrap;overflow:hidden;min-width:0">
+      <a href="#chi-siamo" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Chi siamo</a>
+      <a href="#portale" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Portale</a>
+      <a href="#energia" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Energia</a>
+      <a href="#prezzi" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Prezzi</a>
+      <a href="#contatti" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Contatti</a>
+    </nav>
+    <a href="#form-contatto" style="background:#b4532f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:6px;white-space:nowrap" style-hover="background:#2a211c;color:#fff">Preventivo gratuito</a>
+  </div>
+</header>
+
+<main>
+<section data-fx="intro" data-screen-label="00 Portico 3D" aria-hidden="true" style="position:relative;height:300vh;background:#f6f1e9">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;perspective-origin:50% 50%;background:#f6f1e9">
+    <div data-fx="scale" style="position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d">
+      <div data-fx="scene" style="position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d">
+        <div style="position:absolute;left:-1200px;top:800px;width:2400px;height:7600px;transform-origin:50% 0;transform:translateZ(1200px) rotateX(-90deg);background-color:#d9ccb8;background-image:repeating-linear-gradient(to bottom,rgba(42,33,28,0) 0 292px,rgba(42,33,28,.16) 292px 300px),linear-gradient(to bottom,rgba(246,241,233,0) 40%,#f6f1e9 100%)"></div>
+        <div style="position:absolute;left:-1200px;top:-800px;width:2400px;height:7600px;transform-origin:50% 0;transform:translateZ(1200px) rotateX(-90deg);background-color:#8f4a2d;background-image:linear-gradient(to bottom,rgba(246,241,233,0) 40%,#f6f1e9 100%)"></div>
+        <div style="position:absolute;left:-1200px;top:-800px;width:7600px;height:1600px;transform-origin:0 50%;transform:translateZ(1200px) rotateY(90deg);background-color:#c79a7c;background-image:repeating-linear-gradient(to right,rgba(42,33,28,0) 0 560px,rgba(42,33,28,.14) 560px 600px),linear-gradient(to right,rgba(246,241,233,0) 40%,#f6f1e9 100%)"></div>
+        <div style="position:absolute;left:1200px;top:-800px;width:7600px;height:1600px;transform-origin:0 50%;transform:translateZ(1200px) rotateY(90deg);background-color:#b98a6c;background-image:repeating-linear-gradient(to right,rgba(42,33,28,0) 0 560px,rgba(42,33,28,.14) 560px 600px),linear-gradient(to right,rgba(246,241,233,0) 40%,#f6f1e9 100%)"></div>
+        <sc-for list="{{ frames }}" as="f" hint-placeholder-count="8">
+          <div data-fx="frame" style="position:absolute;left:-1200px;top:-800px;width:2400px;height:1600px;transform:{{ f.z }};backface-visibility:hidden">
+            <svg viewBox="0 0 2400 1600" width="2400" height="1600" style="display:block"><path fill="{{ f.fill }}" fill-rule="evenodd" d="M0 0H2400V1600H0Z M750 1600V650A450 450 0 0 1 1650 650V1600Z"></path><path fill="#f1e6d6" d="M720 630h60v34h-60zM1620 630h60v34h-60zM0 0h2400v36H0z"></path></svg>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div data-fx="slogan" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;opacity:0;pointer-events:none">
+      <svg viewBox="24 24 82 54" style="width:72px;height:48px"><path fill="#B4532F" d="M24 78L24 36C24 29.37 29.37 24 36 24C42.63 24 48 29.37 48 36L48 78ZM53 78L53 36C53 29.37 58.37 24 65 24C71.63 24 77 29.37 77 36L77 78ZM82 78L82 36C82 29.37 87.37 24 94 24C100.63 24 106 29.37 106 36L106 78Z"></path></svg>
+      <div style="font:500 italic clamp(40px,6.5vw,92px)/1.05 Newsreader,serif;color:#2a211c;max-width:14ch;text-wrap:balance">Il condominio, finalmente trasparente.</div>
+      <div style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#b4532f">EffeBi · Amministrazioni Condominiali · Bologna</div>
+    </div>
+    <div data-fx="hint" style="position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#f6f1e9;font-size:14px;font-weight:700;letter-spacing:.08em">Scorri per entrare sotto il portico ↓</div>
+  </div>
+</section>
+<section id="top" data-screen-label="01 Hero" style="max-width:1280px;margin:0 auto;padding:64px 24px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Bologna · San Lazzaro di Savena · Ozzano · Castel San Pietro</div>
+    <h1 style="font:500 italic clamp(44px,6vw,80px)/1.02 Newsreader,serif;margin:0;letter-spacing:-.01em;text-wrap:balance">Il condominio, finalmente trasparente.</h1>
+    <p style="font-size:19px;line-height:1.6;color:#5a4d44;margin:0;max-width:52ch;text-wrap:pretty">Amministrazione condominiale a Bologna e provincia. Conti leggibili, risposte rapide e un solo interlocutore: Francesca Borelli, con architetti, ingegneri e termotecnici in studio.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <a href="#form-contatto" style="background:#b4532f;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 28px;border-radius:6px" style-hover="background:#2a211c;color:#fff">Richiedi un parere gratuito</a>
+      <a href="#prezzi" style="color:#2a211c;font-weight:700;font-size:17px;text-underline-offset:5px">Vedi il listino</a>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #e9dfd0;font-size:14px;color:#5a4d44">
+      <span style="padding-top:16px"><strong style="color:#2a211c">5,0 su 5</strong> · recensioni PagineGialle</span>
+      <span style="padding-top:16px"><strong style="color:#2a211c">Primo parere</strong> gratuito</span>
+      <span style="padding-top:16px"><strong style="color:#2a211c">Preventivo</strong> entro 48 ore</span>
+    </div>
+  </div>
+  <div style="position:relative;justify-self:center;width:100%;max-width:480px">
+    <img src="sito-effebi/src/assets/hero-building.webp" alt="Facciata di un condominio con portici a Bologna" data-fx="tilt" style="will-change:transform;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:240px 240px 8px 8px"></img>
+    <div style="position:absolute;left:-24px;bottom:32px;background:#2a211c;color:#f6f1e9;padding:18px 22px;border-radius:8px;max-width:240px;font-size:14px;line-height:1.5">«Professionalità, presenza costante e trasparenza assoluta.»<br><span style="color:#c9b8a6;font-size:12px">Calypso I. · PagineGialle</span></div>
+  </div>
+</section>
+
+<section id="chi-siamo" data-screen-label="02 Chi siamo" style="background:#fff;padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Chi siamo</div>
+        <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0;text-wrap:balance">Un solo studio, tutte le competenze dell'edificio.</h2>
+      </div>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0;max-width:56ch">In Via Emilia 168 lavorano allo stesso tavolo l'amministratrice e i tecnici. Quando c'è un problema non vi rimbalziamo tra uffici: lo risolviamo qui.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:#e9dfd0;border:1px solid #e9dfd0;border-radius:10px;overflow:hidden">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+        <div style="background:#fff;padding:32px 28px;display:flex;flex-direction:column;gap:12px;min-height:180px">
+          <div style="font:500 14px Newsreader,serif;color:#b4532f">{{ s.n }}</div>
+          <h3 style="font:600 24px/1.2 Newsreader,serif;margin:0">{{ s.t }}</h3>
+          <p style="font-size:15.5px;line-height:1.6;color:#5a4d44;margin:0">{{ s.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="come-funziona" data-screen-label="03 Come iniziamo" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Come iniziamo</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Cambiare amministratore, in quattro passi.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0">Seguiamo noi l'intero percorso. A voi resta solo la scelta.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+        <figure style="margin:0;display:flex;flex-direction:column;gap:18px">
+          <img src="{{ s.img }}" alt="{{ s.alt }}" data-fx="tilt" style="will-change:transform;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:120px 120px 6px 6px;display:block"></img>
+          <figcaption style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6f7d5c">{{ s.when }}</div>
+            <h3 style="font:600 26px/1.15 Newsreader,serif;margin:0">{{ s.t }}</h3>
+            <p style="font-size:15.5px;line-height:1.6;color:#5a4d44;margin:0">{{ s.d }}</p>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="portale" data-screen-label="04 Portale" style="background:#e9dfd0;padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Il portale dei condòmini</div>
+        <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Ogni documento, a portata di telefono.</h2>
+      </div>
+      <div role="tablist" aria-label="Funzioni del portale" style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="text-align:left;border:0;cursor:pointer;padding:16px 18px;border-radius:8px;background:{{ t.bg }};color:#2a211c;display:flex;flex-direction:column;gap:4px">
+            <span style="font-weight:700;font-size:16px">{{ t.title }}</span>
+            <span style="font-size:14.5px;line-height:1.5;color:#5a4d44">{{ t.desc }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:12px;border:1px solid #d9ccb8;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e9dfd0;font-size:13px;color:#5a4d44">
+        <span style="background:#b4532f;color:#fff;font-weight:700;letter-spacing:.12em;font-size:11px;padding:4px 8px;border-radius:4px">DEMO</span>
+        <span>portale.effebiamministrazioni.it · dati di esempio</span>
+      </div>
+      <div style="padding:28px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+          <h3 style="font:600 26px/1.2 Newsreader,serif;margin:0">{{ tab.title }}</h3>
+          <span style="font-size:13px;color:#5a4d44">Condominio Via dei Tigli 12</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
+          <sc-for list="{{ tab.kpis }}" as="k" hint-placeholder-count="3">
+            <div style="background:#f6f1e9;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12.5px;color:#5a4d44">{{ k.l }}</span>
+              <span style="font:600 26px/1 Newsreader,serif">{{ k.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ tab.rows }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #eee5d8;font-size:14.5px">
+              <span>{{ r.a }}</span><span style="font-weight:700;color:{{ r.c }}">{{ r.b }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="energia" data-screen-label="05 Energia 3D" data-fx="energy" style="position:relative;height:340vh;background:#2a211c;color:#f6f1e9">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));grid-auto-rows:minmax(0,1fr)">
+    <div data-fx="stage3d" style="position:relative;min-height:0;min-width:0">
+      <div data-fx="label" style="position:absolute;left:0;top:0;opacity:0;background:#f6f1e9;color:#2a211c;font-weight:700;font-size:14px;padding:8px 12px;border-radius:6px;white-space:nowrap;pointer-events:none">≈ 36.000 kWh l'anno</div>
+      <div data-fx="label" style="position:absolute;left:0;top:0;opacity:0;background:#b4532f;color:#fff;font-weight:700;font-size:14px;padding:8px 12px;border-radius:6px;white-space:nowrap;pointer-events:none">Energia condivisa · CER</div>
+      <div data-fx="label" style="position:absolute;left:0;top:0;opacity:0;background:#f6f1e9;color:#2a211c;font:600 22px Newsreader,serif;padding:8px 14px;border-radius:6px;white-space:nowrap;pointer-events:none">Bollette comuni più leggere</div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:18px;padding:32px clamp(24px,4vw,64px);min-height:0">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d98a6a">Energia · in collaborazione con Eniminds</div>
+      <h2 style="font:600 clamp(30px,3.4vw,48px)/1.08 Newsreader,serif;margin:0;color:#f6f1e9">Bollette più leggere, numeri alla mano.</h2>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">1</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Diagnosi, piano per piano</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Leggiamo i consumi delle parti comuni e di ogni appartamento che aderisce.</span></span></li>
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">2</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Fotovoltaico sul tetto</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Un impianto da 30 kWp produce a Bologna circa 36.000 kWh l'anno.</span></span></li>
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">3</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Energia condivisa</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Con una Comunità Energetica l'energia va agli appartamenti e ai vicini, e genera incentivi.</span></span></li>
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">4</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Il risparmio, in assemblea</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Portiamo i numeri del vostro edificio: costi, incentivi e anni di rientro.</span></span></li>
+      </ol>
+      <p style="font-size:12.5px;color:#c9b8a6;margin:0">Esempio illustrativo: produzione, risparmi e incentivi si calcolano sul vostro edificio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quota" data-screen-label="06 Quota" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Calcola la quota</div>
+        <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Quanto costa il vostro condominio.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0">Scegli il piano e muovi il cursore: è il compenso annuale dello studio, calcolato sul listino reale.</p>
+      </div>
+      <div role="radiogroup" aria-label="Piano" style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ planChips }}" as="p" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{ p.sel }}" onClick="{{ p.pick }}" style="border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};padding:12px 18px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer">{{ p.name }} · {{ p.price }} €</button>
+        </sc-for>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:10px;max-width:520px">
+        <span style="display:flex;justify-content:space-between;font-size:16px"><span>Unità immobiliari</span><strong>{{ units }}</strong></span>
+        <input type="range" min="2" max="120" value="{{ units }}" onChange="{{ setUnits }}" style="accent-color:#b4532f;width:100%"></input>
+      </label>
+    </div>
+    <div style="background:#fff;border:1px solid #e9dfd0;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:14px;color:#5a4d44">Totale annuale, piano {{ planName }}</span>
+      <span data-fx="rise" style="font:600 clamp(52px,7vw,84px)/1 Newsreader,serif;color:#b4532f;align-self:flex-start">{{ total }}</span>
+      <span style="font-size:14px;color:#5a4d44">IVA esclusa · {{ units }} unità × {{ planPrice }} €</span>
+      <a href="#form-contatto" style="margin-top:16px;align-self:flex-start;background:#b4532f;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 24px;border-radius:6px" style-hover="background:#2a211c;color:#fff">Richiedi il preventivo</a>
+      <p style="font-size:13px;color:#5a4d44;margin:8px 0 0;line-height:1.5">Manutenzioni, fornitori e imposte sono spese del condominio: restano nei rendiconti, separate dal compenso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prezzi" data-screen-label="07 Listino" style="background:#fff;padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Listino</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Tre piani, prezzi scritti.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0">Prezzo per unità immobiliare all'anno, IVA esclusa. Quello che leggete qui è quello che si delibera in assemblea.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+        <article style="border:1px solid {{ p.bd }};background:{{ p.bg }};border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h3 style="font:600 28px/1 Newsreader,serif;margin:0">{{ p.name }}</h3>
+            <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}"><span style="background:#b4532f;color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:4px">Il più scelto</span></sc-if>
+          </div>
+          <div><span data-fx="rise" style="font:600 52px/1 Newsreader,serif;color:#b4532f">{{ p.price }} €</span><span style="font-size:14px;color:#5a4d44"> / unità · anno</span></div>
+          <p style="font-size:16px;line-height:1.5;color:#5a4d44;margin:0">{{ p.tagline }}</p>
+          <ul style="margin:0;padding:18px 0 0;border-top:1px solid #e9dfd0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45">
+            <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="5"><li style="display:flex;gap:10px"><span style="color:#6f7d5c;font-weight:700">✓</span><span>{{ f }}</span></li></sc-for>
+          </ul>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="recensioni" data-screen-label="08 Recensioni" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Recensioni</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Cosa dicono i condòmini.</h2>
+      <div style="display:flex;align-items:baseline;gap:12px"><span data-fx="rise" style="font:600 64px/1 Newsreader,serif;color:#b4532f">5,0</span><span style="font-size:15px;color:#5a4d44">su 5 · 2 recensioni verificate su <a href="https://www.paginegialle.it/studioeffebiamministrazionicondominiali-sanlazzarodisavena#recensioni">PagineGialle</a></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="2">
+        <figure style="margin:0;background:#fff;border:1px solid #e9dfd0;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px">
+          <blockquote style="margin:0;font:500 italic 22px/1.45 Newsreader,serif">«{{ r.q }}»</blockquote>
+          <figcaption style="font-size:14px;color:#5a4d44"><strong style="color:#2a211c">{{ r.a }}</strong> · {{ r.c }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-screen-label="09 FAQ" style="background:#fff;padding:96px 24px">
+  <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Domande frequenti</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Prima ancora di chiederci.</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:1px solid #e9dfd0">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="8">
+        <div style="border-bottom:1px solid #e9dfd0">
+          <button type="button" aria-expanded="{{ f.open }}" onClick="{{ f.toggle }}" style="width:100%;background:none;border:0;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;gap:24px;text-align:left;color:#2a211c">
+            <h3 style="font:600 22px/1.3 Newsreader,serif;margin:0">{{ f.q }}</h3>
+            <span style="font-size:24px;color:#b4532f;line-height:1">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 24px;font-size:16.5px;line-height:1.65;color:#5a4d44;max-width:72ch">{{ f.a }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <p style="font-size:13px;color:#5a4d44;margin:0">Indicazioni pratiche, non consulenza legale: per il vostro caso chiedete in studio.</p>
+  </div>
+</section>
+
+<section id="contatti" data-screen-label="10 Contatti" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Contatti</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Parliamone in studio.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0;max-width:46ch">Il primo parere è gratuito. Raccontateci il condominio: vi diciamo come lo gestiremmo, anche se oggi ha un altro amministratore.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6">
+        <a href="mailto:info@effebiamministrazioni.it" style="font-weight:700">info@effebiamministrazioni.it</a>
+        <span>Via Emilia 168 · 40068 San Lazzaro di Savena (BO)</span>
+        <span style="color:#5a4d44">Lunedì–giovedì · 8:30–17:00</span>
+      </div>
+      <img src="sito-effebi/src/assets/strada-maggiore.webp" alt="Strada Maggiore a Bologna, sotto i portici" data-fx="tilt" style="will-change:transform;width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 6px 6px;display:block"></img>
+    </div>
+    <form id="form-contatto" onSubmit="{{ submit }}" style="background:#fff;border:1px solid #e9dfd0;border-radius:12px;padding:36px;display:flex;flex-direction:column;gap:18px;align-self:start">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#eef0e8;color:#3f4a33;border-radius:8px;padding:16px;font-size:15px">Richiesta inviata. Vi rispondiamo entro un giorno lavorativo.</div>
+      </sc-if>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Nome e cognome<input required="" autocomplete="name" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c"></input></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Email<input type="email" required="" autocomplete="email" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c"></input></label>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Indirizzo del condominio<input required="" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c;min-width:0"></input></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Unità<input type="number" min="2" max="300" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c;min-width:0"></input></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Come possiamo aiutarvi?<textarea rows="4" required="" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c;resize:vertical"></textarea></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:#5a4d44"><input type="checkbox" required="" style="margin-top:3px;accent-color:#b4532f"></input><span>Ho letto l'<a href="#privacy">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato.</span></label>
+      <button type="submit" style="background:#b4532f;color:#fff;border:0;border-radius:6px;padding:16px 24px;font-size:16px;font-weight:700;cursor:pointer;align-self:flex-start" style-hover="background:#2a211c">Invia la richiesta</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer data-screen-label="11 Footer" style="background:#2a211c;color:#e4d9ca;padding:72px 24px 40px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg viewBox="24 24 82 54" style="width:40px;height:26px" aria-hidden="true"><path fill="#F6F1E9" d="M24 78L24 36C24 29.37 29.37 24 36 24C42.63 24 48 29.37 48 36L48 78ZM53 78L53 36C53 29.37 58.37 24 65 24C71.63 24 77 29.37 77 36L77 78ZM82 78L82 36C82 29.37 87.37 24 94 24C100.63 24 106 29.37 106 36L106 78Z"></path></svg>
+          <span style="font:600 26px/1 Newsreader,serif;color:#f6f1e9">EffeBi</span>
+        </div>
+        <p style="font:500 italic 18px/1.4 Newsreader,serif;margin:0;color:#f6f1e9">Il condominio, finalmente trasparente.</p>
+        <p style="font-size:13px;margin:0;color:#c9b8a6">Energia e lavori tecnici in collaborazione con <a href="https://eniminds.com/" style="color:#e4d9ca">Eniminds</a>.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8a6">Studio</span>
+        <a href="mailto:info@effebiamministrazioni.it" style="color:#f6f1e9">info@effebiamministrazioni.it</a>
+        <span>Via Emilia 168, 40068 San Lazzaro di Savena (BO)</span>
+        <span>Lun–Gio 8:30–17:00</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8a6">Zone servite</span>
+        <span style="line-height:1.6">Bologna · San Lazzaro di Savena · Ozzano dell'Emilia · Castel San Pietro Terme · Castenaso · Pianoro · Casalecchio di Reno</span>
+      </div>
+      <div id="privacy" style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8a6">Informazioni legali</span>
+        <a href="#privacy" style="color:#f6f1e9">Privacy policy</a>
+        <a href="#privacy" style="color:#f6f1e9">Cookie policy</a>
+        <a href="https://www.paginegialle.it/studioeffebiamministrazionicondominiali-sanlazzarodisavena" style="color:#f6f1e9">Scheda PagineGialle</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid #4a3d35;padding-top:24px;font-size:12.5px;line-height:1.6;color:#c9b8a6;display:flex;flex-direction:column;gap:8px">
+      <span>© 2026 EffeBi Amministrazioni Condominiali di Francesca Borelli · P.IVA 03659601201</span>
+      <span>Fotografie via Wikimedia Commons, licenza CC BY-SA: GFreihalter, Puscas Vadim, Agnese.pi, MarkPagl, ALEXFUSEALBA.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { plan: 1, units: 12, faq: 0, tab: 0, sent: false };
+  componentDidMount() { this._t = setTimeout(() => this.initFx(), 60); }
+  componentWillUnmount() { clearTimeout(this._t); if (this._off) this._off(); }
+  initFx() {
+    if (this._off) this._off();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = innerWidth < 768, k = mobile ? 0.5 : 1;
+    const q = n => Array.from(document.querySelectorAll('[data-fx="' + n + '"]'));
+    const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const intro = q('intro')[0], scene = q('scene')[0], wrap = q('scale')[0], frames = q('frame'), slogan = q('slogan')[0], hint = q('hint')[0];
+    const tilts = q('tilt'), energy = q('energy')[0], rises = q('rise');
+    const off = [];
+    const D = 600, N = frames.length;
+    if (intro) { if (reduce) intro.style.display = 'none'; else intro.style.height = mobile ? '220vh' : '300vh'; }
+    let three = null;
+    const onScroll = () => {
+      const vh = innerHeight;
+      if (intro && !reduce) {
+        const r = intro.getBoundingClientRect(), p = cl(-r.top / (r.height - vh));
+        const sc = Math.max(innerWidth / 1440, vh / 900) * (mobile ? 1.25 : 1);
+        wrap.style.transform = 'scale3d(' + sc + ',' + sc + ',' + sc + ')';
+        const cam = p * (N * D + 900);
+        scene.style.transform = 'translateZ(' + cam.toFixed(1) + 'px)';
+        frames.forEach((f, i) => {
+          const z = -i * D - 300 + cam;
+          f.style.visibility = z > 760 ? 'hidden' : 'visible';
+          f.style.opacity = (1 - cl(-z / (N * D)) * 0.8).toFixed(3);
+        });
+        const sp = cl((p - 0.74) / 0.2);
+        slogan.style.opacity = sp; slogan.style.transform = 'scale(' + (0.9 + 0.1 * sp) + ')';
+        hint.style.opacity = 1 - cl(p * 6);
+      }
+      if (!reduce) tilts.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const c = cl((r.top + r.height / 2 - vh / 2) / vh, -1, 1), a = Math.abs(c), dir = i % 2 ? 1 : -1;
+        el.style.transform = 'perspective(1100px) rotateX(' + (c * 24 * k).toFixed(2) + 'deg) rotateY(' + (c * 16 * dir * k).toFixed(2) + 'deg) translateZ(' + ((1 - a) * 60 * k).toFixed(1) + 'px) scale(' + (0.82 + 0.18 * (1 - a)).toFixed(3) + ')';
+      });
+      if (energy && three) { const r = energy.getBoundingClientRect(); three.setP(cl(-r.top / (r.height - vh))); }
+    };
+    if (!reduce && 'IntersectionObserver' in window) {
+      rises.forEach(el => Object.assign(el.style, { display: 'inline-block', transformOrigin: '50% 100%', transform: 'perspective(700px) rotateX(88deg) translateY(30px)', opacity: '0', transition: 'transform 1200ms cubic-bezier(.16,1,.3,1), opacity 700ms ease' }));
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target; el.style.transitionDelay = (rises.indexOf(el) % 3) * 140 + 'ms';
+        el.style.transform = 'none'; el.style.opacity = '1'; io.unobserve(el);
+      }), { threshold: 0.4 });
+      rises.forEach(el => io.observe(el));
+      off.push(() => io.disconnect());
+    }
+    if (energy) this.initThree(q('stage3d')[0], q('label'), q('estep'), q('edesc'), { reduce, mobile })
+      .then(t => { three = t; off.push(() => t.dispose()); onScroll(); })
+      .catch(e => console.warn('3D non disponibile', e));
+    let raf = 0;
+    const tick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); };
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick);
+    off.push(() => { removeEventListener('scroll', tick); removeEventListener('resize', tick); });
+    onScroll();
+    this._off = () => { off.forEach(f => f()); this._off = null; };
+  }
+  async initThree(host, labels, steps, descs, { reduce, mobile }) {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const W = () => Math.max(1, host.clientWidth), H = () => Math.max(1, host.clientHeight);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 2));
+    renderer.setSize(W(), H(), false);
+    renderer.shadowMap.enabled = !mobile; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
+    host.prepend(renderer.domElement);
+    const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x2a211c, 70, 140);
+    const cam = new THREE.PerspectiveCamera(32, W() / H(), 0.1, 400);
+    scene.add(new THREE.HemisphereLight(0xfff1dc, 0x3a2a20, 0.85));
+    const sun = new THREE.DirectionalLight(0xffe2bf, 1.7); sun.position.set(22, 34, 26); sun.castShadow = !mobile;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 }); scene.add(sun);
+    const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85 }, o || {}));
+    const mWall = M(0xb4532f), mWall2 = M(0x9b4527), mTrim = M(0xf1e6d6), mInner = M(0x7a3a22), mShut = M(0x6f7d5c), mGround = M(0x3a2e27, { roughness: 1 }), mN1 = M(0xc58a5e), mN2 = M(0xd8b48a);
+    const root = new THREE.Group(); scene.add(root);
+    const bld = new THREE.Group(); root.add(bld);
+    const box = (w, h, d, m, x, y, z, g) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); me.position.set(x, y, z); me.castShadow = me.receiveShadow = true; (g || bld).add(me); return me; };
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(48, 64), mGround); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
+    const BW = 14, GH = 3.8, FH = 2.7, NF = 4, FRONT = 6.5, TOP = GH + NF * FH;
+    box(BW - 0.4, GH, 8, mInner, 0, GH / 2, -0.5);
+    box(BW, NF * FH, 11, mWall, 0, GH + NF * FH / 2, 1);
+    box(BW, 0.15, 3.2, mTrim, 0, 0.075, 5);
+    const nA = 6, span = BW / nA, r = 0.82;
+    const sh = new THREE.Shape(); sh.moveTo(-BW / 2, 0); sh.lineTo(BW / 2, 0); sh.lineTo(BW / 2, GH); sh.lineTo(-BW / 2, GH); sh.lineTo(-BW / 2, 0);
+    for (let i = 0; i < nA; i++) { const cx = -BW / 2 + span * (i + 0.5), top = GH - 0.5; const h = new THREE.Path(); h.moveTo(cx - r, 0.02); h.lineTo(cx + r, 0.02); h.lineTo(cx + r, top - r); h.absarc(cx, top - r, r, 0, Math.PI, false); h.lineTo(cx - r, 0.02); sh.holes.push(h); }
+    const arc = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.7, bevelEnabled: false }), mWall); arc.position.set(0, 0, FRONT - 0.7); arc.castShadow = arc.receiveShadow = true; bld.add(arc);
+    for (let i = 0; i <= nA; i++) box(0.5, 0.2, 0.8, mTrim, -BW / 2 + span * i, GH - 0.5 - r * 2 + 0.4, FRONT - 0.3);
+    for (let f = 0; f <= NF; f++) box(BW + 0.2, 0.18, 0.22, mTrim, 0, GH + f * FH, FRONT + 0.05);
+    box(BW + 0.7, 0.5, 11.7, mTrim, 0, TOP + 0.25, 1);
+    box(BW, 0.5, 0.2, mWall2, 0, TOP + 0.75, FRONT - 0.1); box(BW, 0.5, 0.2, mWall2, 0, TOP + 0.75, -4.4);
+    const mWin = [], wins = [];
+    for (let f = 0; f < NF; f++) {
+      const mw = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffc98a, emissiveIntensity: 0, roughness: 0.35 }); mWin.push(mw);
+      for (let c = 0; c < 5; c++) {
+        const x = -BW / 2 + (c + 0.5) * BW / 5, y = GH + f * FH + FH * 0.52;
+        box(1.2, 1.8, 0.06, mTrim, x, y, FRONT + 0.02);
+        const g = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.55), mw); g.position.set(x, y, FRONT + 0.06); bld.add(g); wins.push(g.position);
+        box(0.42, 1.6, 0.05, mShut, x - 0.85, y, FRONT + 0.04); box(0.42, 1.6, 0.05, mShut, x + 0.85, y, FRONT + 0.04);
+      }
+      for (let c = 0; c < 4; c++) {
+        const z = -3.5 + c * 2.6, y = GH + f * FH + FH * 0.52;
+        box(0.06, 1.8, 1.2, mTrim, BW / 2 + 0.02, y, z);
+        const g = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.55), mw); g.rotation.y = Math.PI / 2; g.position.set(BW / 2 + 0.06, y, z); bld.add(g);
+      }
+    }
+    const mShop = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffb36b, emissiveIntensity: 0.6 });
+    for (let i = 0; i < nA; i++) { const g = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.2), mShop); g.position.set(-BW / 2 + span * (i + 0.5), 1.2, 3.52); bld.add(g); }
+    const mPanel = new THREE.MeshStandardMaterial({ color: 0x1d2a3d, metalness: 0.6, roughness: 0.28, emissive: 0x0b1626 });
+    const panels = [];
+    for (let rr = 0; rr < 3; rr++) for (let c = 0; c < 6; c++) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.07, 1.15), mPanel);
+      p.rotation.x = -0.38; p.castShadow = true; p.userData.y = TOP + 1.05; p.position.set(-BW / 2 + 1.5 + c * 2.2, p.userData.y + 9, -2.6 + rr * 2.7); p.visible = false;
+      bld.add(p); panels.push(p);
+    }
+    const nb = [];
+    const mNw = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffc98a, emissiveIntensity: 0 });
+    [[-17, 9, 9, 0.5, mN1], [17, 7.5, 8, 1, mN2]].forEach(([x, h, w, z, m]) => {
+      box(w, h, 9, m, x, h / 2, z, root); box(w + 0.4, 0.35, 9.4, mTrim, x, h + 0.17, z, root);
+      for (let f = 0; f < Math.floor(h / 2.6); f++) for (let c = 0; c < 3; c++) { const g = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), mNw); g.position.set(x - w / 2 + (c + 0.5) * w / 3, 1.6 + f * 2.6, z + 4.52); root.add(g); }
+      nb.push(new THREE.Vector3(x, h + 0.5, z));
+    });
+    const src = new THREE.Vector3(0, TOP + 1.4, 0.5);
+    const targets = [wins[2], wins[7], wins[12], wins[17], wins[5], wins[14]].map(v => v.clone()).concat(nb);
+    const curves = targets.map(t => { const mid = src.clone().lerp(t, 0.5); mid.y += 5 + Math.abs(t.x) * 0.15; return new THREE.QuadraticBezierCurve3(src, mid, t); });
+    const mFlow = new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: 0 });
+    const mTube = new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: 0 });
+    const K = mobile ? 4 : 7, dots = [];
+    curves.forEach((cv, ci) => {
+      const tb = new THREE.Mesh(new THREE.TubeGeometry(cv, 40, 0.035, 6, false), mTube); root.add(tb);
+      for (let j = 0; j < K; j++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), mFlow); d.userData = { cv, off: j / K + ci * 0.13 }; root.add(d); dots.push(d); }
+    });
+    const anchors = [new THREE.Vector3(0, TOP + 3.2, 0.5), curves[curves.length - 2].getPoint(0.5), new THREE.Vector3(BW / 4, GH + 4, FRONT)];
+    const showAt = [0.5, 0.66, 0.8];
+    let target = reduce ? 1 : 0, cur = target, running = false, raf = 0, last = performance.now(), time = 0;
+    const update = () => {
+      root.rotation.y = -0.95 + ease(cl(cur / 0.9)) * 1.25;
+      const s = 0.9 + 0.1 * ease(cl(cur / 0.15)); bld.scale.setScalar(s);
+      const asp = W() / H(), fit = asp < 1.4 ? 1.4 / asp : 1;
+      const rad = Math.min(130, ((mobile ? 58 : 46) - cur * 6) * fit);
+      cam.position.set(0, 11 + cur * 7, rad); cam.lookAt(0, 7.5, 0);
+      mWin.forEach((m, f) => { m.emissiveIntensity = 1.7 * ease(cl((cur - 0.15 - f * 0.055) / 0.08)); });
+      mNw.emissiveIntensity = 1.2 * ease(cl((cur - 0.64) / 0.1));
+      panels.forEach((p, j) => { const t = cl((cur - 0.4 - j * 0.009) / 0.1); p.visible = t > 0; p.position.y = p.userData.y + 9 * (1 - ease(t)); });
+      const fo = cl((cur - 0.62) / 0.08);
+      mTube.opacity = 0.28 * fo; mFlow.opacity = fo;
+      dots.forEach(d => { d.visible = fo > 0; if (fo > 0) d.userData.cv.getPoint((time * 0.22 + d.userData.off) % 1, d.position); });
+      const w = W(), h = H(), v = new THREE.Vector3();
+      labels.forEach((el, i) => {
+        v.copy(anchors[i]); root.localToWorld(v); v.project(cam);
+        const o = ease(cl((cur - showAt[i]) / 0.06));
+        el.style.opacity = o.toFixed(3);
+        const lw = el.offsetWidth, lh = el.offsetHeight, pad = 12;
+        const lx = Math.min(w - lw - pad, Math.max(pad, (v.x * 0.5 + 0.5) * w - lw / 2));
+        const ly = Math.min(h - pad, Math.max(lh + pad, (-v.y * 0.5 + 0.5) * h));
+        el.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + (ly - lh).toFixed(1) + 'px) translateY(' + ((1 - o) * 16).toFixed(1) + 'px)';
+      });
+      const act = cur < 0.12 ? -1 : cur < 0.4 ? 0 : cur < 0.62 ? 1 : cur < 0.78 ? 2 : 3;
+      steps.forEach((el, i) => { el.style.opacity = i === act ? '1' : '.35'; });
+      if (mobile) descs.forEach((el, i) => { el.style.display = i === act ? '' : 'none'; });
+      renderer.render(scene, cam);
+    };
+    const loop = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+      cur += (target - cur) * Math.min(1, dt * 10);
+      if (Math.abs(target - cur) < 0.002) cur = target;
+      update();
+      raf = running ? requestAnimationFrame(loop) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: '100px' });
+    io.observe(host);
+    const ro = new ResizeObserver(() => { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.updateProjectionMatrix(); update(); });
+    ro.observe(host);
+    update();
+    return {
+      setP: p => { if (!reduce) target = p; },
+      dispose: () => { running = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); renderer.domElement.remove(); }
+    };
+  }
+  renderVals() {
+    const P = [
+      { name: "Essenziale", price: 84, popular: false, tagline: "Ordine e conti sempre in regola.", features: ["Contabilità, preventivo e rendiconto annuale", "Assemblea ordinaria, in presenza o online", "Portale e app condòmini 24/7", "Pagamento digitale delle rate", "Registri obbligatori digitali", "Assistenza in orario d'ufficio"] },
+      { name: "Completo", price: 108, popular: true, tagline: "Manutenzioni ed emergenze sotto controllo.", features: ["Tutto il piano Essenziale", "Fino a 2 assemblee straordinarie", "Manutenzioni con ticket e foto", "Reperibilità h24 per le emergenze", "Controllo bollette e contratti fornitori", "Recupero crediti stragiudiziale", "Report trimestrale per il consiglio"] },
+      { name: "Energia+", price: 132, popular: false, tagline: "Risparmio energetico e valore per l'edificio.", features: ["Tutto il piano Completo", "Diagnosi energetica con Eniminds", "Rinegoziazione forniture luce e gas", "Monitoraggio dei consumi", "Studio fotovoltaico e CER", "Consulenza su bonus e pratiche edilizie", "Referente dedicato"] }
+    ];
+    const s = this.state;
+    const T = [
+      { title: "Rendiconti", desc: "Spese divise per voce e millesimi, fatture scaricabili, estratto conto personale.", kpis: [{ l: "Saldo cassa", v: "€ 18.420" }, { l: "Rate incassate", v: "94%" }, { l: "Spese anno", v: "€ 41.300" }], rows: [{ a: "Pulizie scale · ottobre", b: "€ 380", c: "#2a211c" }, { a: "Energia parti comuni", b: "€ 612", c: "#2a211c" }, { a: "Manutenzione ascensore", b: "€ 245", c: "#2a211c" }, { a: "Rata 4/6 · interno 3", b: "Pagata", c: "#6f7d5c" }] },
+      { title: "Segnalazioni", desc: "Un guasto si segnala in 30 secondi, con foto, e si segue fino alla chiusura.", kpis: [{ l: "Aperte", v: "2" }, { l: "Chiuse nel mese", v: "7" }, { l: "Tempo medio", v: "36 h" }], rows: [{ a: "Luce cortile spenta", b: "In corso", c: "#b4532f" }, { a: "Perdita garage box 4", b: "Tecnico fissato", c: "#b4532f" }, { a: "Citofono interno 8", b: "Risolta", c: "#6f7d5c" }, { a: "Cancello automatico", b: "Risolta", c: "#6f7d5c" }] },
+      { title: "Assemblee", desc: "Convocazione, deleghe e voto da remoto. Il verbale arriva in giornata.", kpis: [{ l: "Prossima", v: "14 nov" }, { l: "Deleghe", v: "5" }, { l: "Quorum", v: "612‰" }], rows: [{ a: "Approvazione rendiconto 2025", b: "OdG 1", c: "#2a211c" }, { a: "Preventivo facciata", b: "OdG 2", c: "#2a211c" }, { a: "Studio fotovoltaico", b: "OdG 3", c: "#2a211c" }, { a: "Varie ed eventuali", b: "OdG 4", c: "#2a211c" }] },
+      { title: "Consumi", desc: "Consumi comuni confrontati con l'anno precedente, con i consigli degli energy manager.", kpis: [{ l: "kWh mese", v: "1.840" }, { l: "vs 2025", v: "−12%" }, { l: "Costo medio", v: "0,24 €" }], rows: [{ a: "Illuminazione scale", b: "−18%", c: "#6f7d5c" }, { a: "Ascensore", b: "−4%", c: "#6f7d5c" }, { a: "Autoclave", b: "+2%", c: "#b4532f" }, { a: "Cancelli e citofoni", b: "−9%", c: "#6f7d5c" }] }
+    ];
+    const F = [
+      ["Come si cambia amministratore di condominio?", "Serve una delibera dell'assemblea approvata dalla maggioranza degli intervenuti che rappresenti almeno 500 millesimi (art. 1136 c.c.). Vi affianchiamo dalla richiesta di convocazione al passaggio di consegne con il precedente amministratore."],
+      ["Il primo incontro è gratuito?", "Sì. Analizziamo la situazione del condominio anche se oggi è gestito da un altro amministratore e, se lo desiderate, prepariamo un preventivo da presentare agli altri condòmini."],
+      ["Cosa è incluso nel compenso?", "Dipende dal piano: da 84 € per unità all'anno. Alla nomina ricevete l'elenco analitico di tutte le voci (art. 1129 c.c.): nessun costo non concordato."],
+      ["Dove consulto i documenti del condominio?", "Ogni condòmino ha un accesso personale a portale e app: rendiconti, verbali, fatture, regolamento ed estratto conto, 24 ore su 24."],
+      ["Cosa succede in caso di guasto o emergenza?", "Aprite una segnalazione dall'app con foto e la seguite fino alla chiusura. Nei piani Completo ed Energia+ c'è la reperibilità h24 per le urgenze."],
+      ["Come si riducono i costi energetici?", "Con Eniminds analizziamo le bollette delle parti comuni, rinegoziamo le forniture e valutiamo efficientamento, fotovoltaico e Comunità Energetiche, con costi e ritorno chiari in assemblea."],
+      ["Le assemblee si possono fare online?", "Sì, se previsto dal regolamento o con il consenso della maggioranza (art. 66 disp. att. c.c.). Organizziamo assemblee online e ibride con verbale in giornata."],
+      ["Gestite anche piccoli condomini?", "Sì. Fino a otto condòmini l'amministratore non è obbligatorio: proponiamo un servizio su misura a canone fisso."]
+    ];
+    const cur = P[s.plan];
+    const eur = v => v.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    return {
+      frames: Array.from({ length: 8 }, (_, i) => ({ z: "translateZ(" + (-i * 600 - 300) + "px)", fill: i % 2 ? "#a64a29" : "#b4532f" })),
+      services: [
+        { n: "01", t: "Amministrazione condominiale", d: "Contabilità, assemblee e fornitori, con compensi da listino e rendiconti leggibili." },
+        { n: "02", t: "Gestione affitti", d: "Entrate e uscite per ogni unità, con rendiconto per voce." },
+        { n: "03", t: "Pratiche tecniche e catastali", d: "Architetti, ingegneri e termotecnici in studio per lavori e bonus." },
+        { n: "04", t: "Energia", d: "Diagnosi, forniture e Comunità Energetiche, in collaborazione con Eniminds." },
+        { n: "05", t: "Portale per i condòmini", d: "Documenti, segnalazioni e pagamenti dal telefono, 24 ore su 24." }
+      ],
+      steps: [
+        { when: "Giorno 1", t: "Il primo parere", d: "Ci raccontate il condominio. Valutiamo conti, contratti e stato dell'edificio, senza impegno.", img: "sito-effebi/src/assets/team-studio.webp", alt: "Lo studio durante una consulenza" },
+        { when: "Entro 48 ore", t: "Il preventivo", d: "Un'offerta analitica, voce per voce, pronta per il consiglio e l'assemblea.", img: "sito-effebi/src/assets/portico-santostefano.webp", alt: "Arcate del portico di Santo Stefano" },
+        { when: "Prima assemblea", t: "La nomina", d: "Vi affianchiamo in convocazione e delibera, con le maggioranze di legge.", img: "sito-effebi/src/assets/portico-sanluca.webp", alt: "Il portico di San Luca" },
+        { when: "Entro 30 giorni", t: "Le consegne", d: "Recuperiamo documenti e contabilità dal precedente amministratore e attiviamo l'app.", img: "sito-effebi/src/assets/castel-britti.webp", alt: "Un edificio del territorio" }
+      ],
+      tabs: T.map((t, i) => ({ ...t, sel: i === s.tab, bg: i === s.tab ? "#fff" : "transparent", pick: () => this.setState({ tab: i }) })),
+      tab: T[s.tab],
+      planChips: P.map((p, i) => ({ name: p.name, price: p.price, sel: i === s.plan, bg: i === s.plan ? "#b4532f" : "#fff", fg: i === s.plan ? "#fff" : "#2a211c", bd: i === s.plan ? "#b4532f" : "#d9ccb8", pick: () => this.setState({ plan: i }) })),
+      units: s.units,
+      setUnits: e => this.setState({ units: Number(e.target.value) }),
+      planName: cur.name, planPrice: cur.price, total: eur(cur.price * s.units),
+      plans: P.map(p => ({ ...p, bg: p.popular ? "#f6f1e9" : "#fff", bd: p.popular ? "#b4532f" : "#e9dfd0" })),
+      reviews: [
+        { q: "La signora Francesca assiste il nostro condominio di 12 famiglie da circa 3 anni con professionalità, presenza costante e trasparenza assoluta.", a: "Calypso I.", c: "condominio di 12 famiglie" },
+        { q: "Ho ricevuto risposte esaustive e immediate. Porterò sicuramente un suo preventivo all'attenzione degli altri condòmini.", a: "Roberto M.", c: "parere gratuito in studio" }
+      ],
+      faqs: F.map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? "−" : "+", toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      sent: s.sent,
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

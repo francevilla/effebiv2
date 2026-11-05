@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"><style>html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#f6f1e9;font-family:Manrope,system-ui,sans-serif;color:#2a211c;-webkit-font-smoothing:antialiased}a{color:#b4532f}a:hover{color:#2a211c}input,textarea,button{font-family:inherit}::selection{background:#b4532f;color:#fff}</style></helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(246,241,233,.96);border-bottom:1px solid #e9dfd0">
+  <div style="max-width:1280px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;gap:24px">
+    <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#2a211c">
+      <svg viewBox="24 24 82 54" style="width:40px;height:26px" aria-hidden="true"><path fill="#B4532F" d="M24 78L24 36C24 29.37 29.37 24 36 24C42.63 24 48 29.37 48 36L48 78ZM53 78L53 36C53 29.37 58.37 24 65 24C71.63 24 77 29.37 77 36L77 78ZM82 78L82 36C82 29.37 87.37 24 94 24C100.63 24 106 29.37 106 36L106 78Z"></path></svg>
+      <span style="display:flex;flex-direction:column;line-height:1"><span style="font:600 24px/1 Newsreader,serif">EffeBi</span><span style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#5a4d44;margin-top:3px">Amministrazioni Condominiali</span></span>
+    </a>
+    <nav style="margin-left:auto;display:flex;gap:clamp(14px,2vw,28px);white-space:nowrap;overflow:hidden;min-width:0">
+      <a href="#chi-siamo" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Chi siamo</a>
+      <a href="#portale" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Portale</a>
+      <a href="#energia" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Energia</a>
+      <a href="#prezzi" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Prezzi</a>
+      <a href="#contatti" style="color:#2a211c;text-decoration:none;font-size:clamp(13px,1.4vw,15px);font-weight:500">Contatti</a>
+    </nav>
+    <a href="#form-contatto" style="background:#b4532f;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:6px;white-space:nowrap" style-hover="background:#2a211c;color:#fff">Preventivo gratuito</a>
+  </div>
+</header>
+
+<main>
+<section data-fx="intro" data-screen-label="00 Portico 3D" aria-hidden="true" style="position:relative;height:300vh;background:#f6f1e9">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;background:#f6f1e9">
+    <canvas data-fx="pcanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+    <div data-fx="slogan" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;opacity:0;pointer-events:none">
+      <svg viewBox="24 24 82 54" style="width:72px;height:48px"><path fill="#B4532F" d="M24 78L24 36C24 29.37 29.37 24 36 24C42.63 24 48 29.37 48 36L48 78ZM53 78L53 36C53 29.37 58.37 24 65 24C71.63 24 77 29.37 77 36L77 78ZM82 78L82 36C82 29.37 87.37 24 94 24C100.63 24 106 29.37 106 36L106 78Z"></path></svg>
+      <div style="font:500 italic clamp(40px,6.5vw,92px)/1.05 Newsreader,serif;color:#2a211c;max-width:14ch;text-wrap:balance">Il condominio, finalmente trasparente.</div>
+      <div style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#b4532f">EffeBi · Amministrazioni Condominiali · Bologna</div>
+    </div>
+    <div data-fx="hint" style="position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#f6f1e9;font-size:14px;font-weight:700;letter-spacing:.08em">Scorri per entrare sotto il portico ↓</div>
+  </div>
+</section>
+<section id="top" data-screen-label="01 Hero" style="max-width:1280px;margin:0 auto;padding:64px 24px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Bologna · San Lazzaro di Savena · Ozzano · Castel San Pietro</div>
+    <h1 style="font:500 italic clamp(44px,6vw,80px)/1.02 Newsreader,serif;margin:0;letter-spacing:-.01em;text-wrap:balance">Il condominio, finalmente trasparente.</h1>
+    <p style="font-size:19px;line-height:1.6;color:#5a4d44;margin:0;max-width:52ch;text-wrap:pretty">Amministrazione condominiale a Bologna e provincia. Conti leggibili, risposte rapide e un solo interlocutore: Francesca Borelli, con architetti, ingegneri e termotecnici in studio.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <a href="#form-contatto" style="background:#b4532f;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 28px;border-radius:6px" style-hover="background:#2a211c;color:#fff">Richiedi un parere gratuito</a>
+      <a href="#prezzi" style="color:#2a211c;font-weight:700;font-size:17px;text-underline-offset:5px">Vedi il listino</a>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #e9dfd0;font-size:14px;color:#5a4d44">
+      <span style="padding-top:16px"><strong style="color:#2a211c">5,0 su 5</strong> · recensioni PagineGialle</span>
+      <span style="padding-top:16px"><strong style="color:#2a211c">Primo parere</strong> gratuito</span>
+      <span style="padding-top:16px"><strong style="color:#2a211c">Preventivo</strong> entro 48 ore</span>
+    </div>
+  </div>
+  <div style="position:relative;justify-self:center;width:100%;max-width:480px">
+    <img src="sito-effebi/src/assets/hero-building.webp" alt="Facciata di un condominio con portici a Bologna" data-fx="tilt" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:240px 240px 8px 8px"></img>
+    <div style="position:absolute;left:-24px;bottom:32px;background:#2a211c;color:#f6f1e9;padding:18px 22px;border-radius:8px;max-width:240px;font-size:14px;line-height:1.5">«Professionalità, presenza costante e trasparenza assoluta.»<br><span style="color:#c9b8a6;font-size:12px">Calypso I. · PagineGialle</span></div>
+  </div>
+</section>
+
+<section id="chi-siamo" data-screen-label="02 Chi siamo" style="background:#fff;padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Chi siamo</div>
+        <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0;text-wrap:balance">Un solo studio, tutte le competenze dell'edificio.</h2>
+      </div>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0;max-width:56ch">In Via Emilia 168 lavorano allo stesso tavolo l'amministratrice e i tecnici. Quando c'è un problema non vi rimbalziamo tra uffici: lo risolviamo qui.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:#e9dfd0;border:1px solid #e9dfd0;border-radius:10px;overflow:hidden">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+        <div style="background:#fff;padding:32px 28px;display:flex;flex-direction:column;gap:12px;min-height:180px">
+          <div style="font:500 14px Newsreader,serif;color:#b4532f">{{ s.n }}</div>
+          <h3 style="font:600 24px/1.2 Newsreader,serif;margin:0">{{ s.t }}</h3>
+          <p style="font-size:15.5px;line-height:1.6;color:#5a4d44;margin:0">{{ s.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="come-funziona" data-screen-label="03 Come iniziamo" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Come iniziamo</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Cambiare amministratore, in quattro passi.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0">Seguiamo noi l'intero percorso. A voi resta solo la scelta.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+        <figure style="margin:0;display:flex;flex-direction:column;gap:18px">
+          <img src="{{ s.img }}" alt="{{ s.alt }}" data-fx="tilt" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:120px 120px 6px 6px;display:block"></img>
+          <figcaption style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6f7d5c">{{ s.when }}</div>
+            <h3 style="font:600 26px/1.15 Newsreader,serif;margin:0">{{ s.t }}</h3>
+            <p style="font-size:15.5px;line-height:1.6;color:#5a4d44;margin:0">{{ s.d }}</p>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="portale" data-screen-label="04 Portale 3D" style="background:#e9dfd0;padding:96px 24px">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:40px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Il portale dei condòmini</div>
+        <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Il vostro condominio, come una casa di vetro.</h2>
+      </div>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0;max-width:56ch">Ogni appartamento, ogni euro, ogni guasto e ogni voto, sull'edificio vero. Ruotatelo, toccate un interno, cambiate vista.</p>
+    </div>
+    <div role="tablist" aria-label="Viste del portale" style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-for list="{{ pLayers }}" as="l" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{ l.sel }}" onClick="{{ l.pick }}" style="border:1px solid {{ l.bd }};background:{{ l.bg }};color:{{ l.fg }};padding:12px 18px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;display:flex;gap:10px;align-items:center"><span style="font:500 13px Newsreader,serif;opacity:.7">{{ l.n }}</span>{{ l.t }}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+      <div style="flex:2 1 560px;min-width:0;background:#2a211c;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:600px">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #3d322b;font-size:13px;color:#c9b8a6">
+          <span style="background:#b4532f;color:#fff;font-weight:700;letter-spacing:.12em;font-size:11px;padding:4px 8px;border-radius:4px">DEMO</span>
+          <span>portale.effebiamministrazioni.it · Condominio Via dei Tigli 12 · dati di esempio</span>
+        </div>
+        <div data-fx="portal3d" style="position:relative;flex:1;min-height:520px;cursor:grab;touch-action:pan-y">
+          <div style="position:absolute;left:16px;top:16px;right:16px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none;z-index:2">
+            <sc-for list="{{ pKpis }}" as="k" hint-placeholder-count="3">
+              <div style="background:rgba(246,241,233,.96);color:#2a211c;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;min-width:120px">
+                <span style="font-size:11.5px;color:#5a4d44;font-weight:500">{{ k.l }}</span>
+                <span style="font:600 24px/1 Newsreader,serif;color:{{ k.c }}">{{ k.v }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div data-fx="ptip" style="position:absolute;left:0;top:0;opacity:0;pointer-events:none;z-index:3;background:#f6f1e9;color:#2a211c;border-radius:8px;padding:8px 12px;font-size:13px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .15s"></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;z-index:2">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;background:rgba(42,33,28,.85);border-radius:8px;padding:8px 12px;font-size:12.5px;color:#e4d9ca">
+              <sc-for list="{{ pLegend }}" as="g" hint-placeholder-count="3">
+                <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:{{ g.c }}"></span>{{ g.l }}</span>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" onClick="{{ pToggleExplode }}" aria-pressed="{{ pExplode }}" style="border:1px solid #5a4d44;background:{{ pExplodeBg }};color:#f6f1e9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Apri i piani</button>
+              <button type="button" onClick="{{ pReset }}" style="border:1px solid #5a4d44;background:transparent;color:#f6f1e9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer">Centra</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside aria-live="polite" style="flex:1 1 320px;background:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6f7d5c">{{ pEyebrow }}</span>
+          <h3 style="font:600 28px/1.15 Newsreader,serif;margin:0">{{ pTitle }}</h3>
+          <p style="font-size:14.5px;line-height:1.55;color:#5a4d44;margin:0">{{ pSub }}</p>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ pRows }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eee5d8;font-size:14.5px">
+              <span style="color:#5a4d44">{{ r.a }}</span><span style="font-weight:700;color:{{ r.c }};text-align:right">{{ r.b }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ pHasBars }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12.5px;color:#5a4d44">Ultimi 6 mesi · kWh</span>
+            <div style="display:flex;align-items:flex-end;gap:8px;height:90px">
+              <sc-for list="{{ pBars }}" as="x" hint-placeholder-count="6">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end">
+                  <div style="width:100%;height:{{ x.h }};background:{{ x.c }};border-radius:4px 4px 0 0;transition:height .5s"></div>
+                  <span style="font-size:11px;color:#5a4d44">{{ x.m }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ pHasSteps }}" hint-placeholder-val="{{ false }}">
+          <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ pSteps }}" as="t" hint-placeholder-count="4">
+              <li style="display:flex;gap:12px;align-items:center;font-size:14.5px;color:{{ t.fg }}"><span style="width:22px;height:22px;border-radius:50%;background:{{ t.dot }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ t.i }}</span>{{ t.l }}</li>
+            </sc-for>
+          </ol>
+        </sc-if>
+        <sc-if value="{{ pIsVote }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:#5a4d44"><span>Favorevoli</span><span>maggioranza: 500‰</span></div>
+            <div style="position:relative;height:14px;background:#f1e8db;border-radius:7px;overflow:hidden">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:{{ pYesW }};background:#6f7d5c;transition:width .3s"></div>
+              <div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#2a211c"></div>
+            </div>
+            <button type="button" onClick="{{ pStartVote }}" style="align-self:flex-start;background:#b4532f;color:#fff;border:0;border-radius:6px;padding:12px 18px;font-size:14.5px;font-weight:700;cursor:pointer">{{ pVoteLabel }}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ pHasList }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ pList }}" as="t" hint-placeholder-count="4">
+              <button type="button" onClick="{{ t.pick }}" style="text-align:left;border:1px solid #eee5d8;background:#fbf8f3;border-radius:8px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#2a211c"><span>{{ t.t }}</span><span style="font-weight:700;color:{{ t.c }}">{{ t.s }}</span></button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <p style="font-size:12.5px;color:#5a4d44;margin:auto 0 0;line-height:1.5">Trascinate per ruotare. Ogni condòmino, nel portale vero, vede solo i propri dati e i totali del condominio.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="energia" data-screen-label="05 Energia 3D" data-fx="energy" style="position:relative;height:340vh;background:#2a211c;color:#f6f1e9">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));grid-auto-rows:minmax(0,1fr)">
+    <div data-fx="stage3d" style="position:relative;min-height:0;min-width:0">
+      <div data-fx="label" style="position:absolute;left:0;top:0;opacity:0;background:#f6f1e9;color:#2a211c;font-weight:700;font-size:14px;padding:8px 12px;border-radius:6px;white-space:nowrap;pointer-events:none">≈ 36.000 kWh l'anno</div>
+      <div data-fx="label" style="position:absolute;left:0;top:0;opacity:0;background:#b4532f;color:#fff;font-weight:700;font-size:14px;padding:8px 12px;border-radius:6px;white-space:nowrap;pointer-events:none">Energia condivisa · CER</div>
+      <div data-fx="label" style="position:absolute;left:0;top:0;opacity:0;background:#f6f1e9;color:#2a211c;font:600 22px Newsreader,serif;padding:8px 14px;border-radius:6px;white-space:nowrap;pointer-events:none">Bollette comuni più leggere</div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:18px;padding:32px clamp(24px,4vw,64px);min-height:0">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d98a6a">Energia · in collaborazione con Eniminds</div>
+      <h2 style="font:600 clamp(30px,3.4vw,48px)/1.08 Newsreader,serif;margin:0;color:#f6f1e9">Bollette più leggere, numeri alla mano.</h2>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">1</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Diagnosi, piano per piano</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Leggiamo i consumi delle parti comuni e di ogni appartamento che aderisce.</span></span></li>
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">2</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Fotovoltaico sul tetto</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Un impianto da 30 kWp produce a Bologna circa 36.000 kWh l'anno.</span></span></li>
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">3</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Energia condivisa</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Con una Comunità Energetica l'energia va agli appartamenti e ai vicini, e genera incentivi.</span></span></li>
+        <li data-fx="estep" style="display:flex;gap:16px;opacity:.35;transition:opacity .4s"><span style="font:600 26px/1 Newsreader,serif;color:#d98a6a;min-width:28px">4</span><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px">Il risparmio, in assemblea</strong><span data-fx="edesc" style="font-size:15px;line-height:1.5;color:#e4d9ca">Portiamo i numeri del vostro edificio: costi, incentivi e anni di rientro.</span></span></li>
+      </ol>
+      <p style="font-size:12.5px;color:#c9b8a6;margin:0">Esempio illustrativo: produzione, risparmi e incentivi si calcolano sul vostro edificio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quota" data-screen-label="06 Quota" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Calcola la quota</div>
+        <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Quanto costa il vostro condominio.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0">Scegli il piano e muovi il cursore: è il compenso annuale dello studio, calcolato sul listino reale.</p>
+      </div>
+      <div role="radiogroup" aria-label="Piano" style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ planChips }}" as="p" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{ p.sel }}" onClick="{{ p.pick }}" style="border:1px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};padding:12px 18px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer">{{ p.name }} · {{ p.price }} €</button>
+        </sc-for>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:10px;max-width:520px">
+        <span style="display:flex;justify-content:space-between;font-size:16px"><span>Unità immobiliari</span><strong>{{ units }}</strong></span>
+        <input type="range" min="2" max="120" value="{{ units }}" onChange="{{ setUnits }}" style="accent-color:#b4532f;width:100%"></input>
+      </label>
+    </div>
+    <div style="background:#fff;border:1px solid #e9dfd0;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:14px;color:#5a4d44">Totale annuale, piano {{ planName }}</span>
+      <span data-fx="rise" style="font:600 clamp(52px,7vw,84px)/1 Newsreader,serif;color:#b4532f;align-self:flex-start">{{ total }}</span>
+      <span style="font-size:14px;color:#5a4d44">IVA esclusa · {{ units }} unità × {{ planPrice }} €</span>
+      <a href="#form-contatto" style="margin-top:16px;align-self:flex-start;background:#b4532f;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 24px;border-radius:6px" style-hover="background:#2a211c;color:#fff">Richiedi il preventivo</a>
+      <p style="font-size:13px;color:#5a4d44;margin:8px 0 0;line-height:1.5">Manutenzioni, fornitori e imposte sono spese del condominio: restano nei rendiconti, separate dal compenso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prezzi" data-screen-label="07 Listino" style="background:#fff;padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Listino</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Tre piani, prezzi scritti.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0">Prezzo per unità immobiliare all'anno, IVA esclusa. Quello che leggete qui è quello che si delibera in assemblea.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+        <article style="border:1px solid {{ p.bd }};background:{{ p.bg }};border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h3 style="font:600 28px/1 Newsreader,serif;margin:0">{{ p.name }}</h3>
+            <sc-if value="{{ p.popular }}" hint-placeholder-val="{{ false }}"><span style="background:#b4532f;color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:4px">Il più scelto</span></sc-if>
+          </div>
+          <div><span data-fx="rise" style="font:600 52px/1 Newsreader,serif;color:#b4532f">{{ p.price }} €</span><span style="font-size:14px;color:#5a4d44"> / unità · anno</span></div>
+          <p style="font-size:16px;line-height:1.5;color:#5a4d44;margin:0">{{ p.tagline }}</p>
+          <ul style="margin:0;padding:18px 0 0;border-top:1px solid #e9dfd0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45">
+            <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="5"><li style="display:flex;gap:10px"><span style="color:#6f7d5c;font-weight:700">✓</span><span>{{ f }}</span></li></sc-for>
+          </ul>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="recensioni" data-screen-label="08 Recensioni" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Recensioni</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Cosa dicono i condòmini.</h2>
+      <div style="display:flex;align-items:baseline;gap:12px"><span data-fx="rise" style="font:600 64px/1 Newsreader,serif;color:#b4532f">5,0</span><span style="font-size:15px;color:#5a4d44">su 5 · 2 recensioni verificate su <a href="https://www.paginegialle.it/studioeffebiamministrazionicondominiali-sanlazzarodisavena#recensioni">PagineGialle</a></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="2">
+        <figure style="margin:0;background:#fff;border:1px solid #e9dfd0;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px">
+          <blockquote style="margin:0;font:500 italic 22px/1.45 Newsreader,serif">«{{ r.q }}»</blockquote>
+          <figcaption style="font-size:14px;color:#5a4d44"><strong style="color:#2a211c">{{ r.a }}</strong> · {{ r.c }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-screen-label="09 FAQ" style="background:#fff;padding:96px 24px">
+  <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Domande frequenti</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Prima ancora di chiederci.</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:1px solid #e9dfd0">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="8">
+        <div style="border-bottom:1px solid #e9dfd0">
+          <button type="button" aria-expanded="{{ f.open }}" onClick="{{ f.toggle }}" style="width:100%;background:none;border:0;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;gap:24px;text-align:left;color:#2a211c">
+            <h3 style="font:600 22px/1.3 Newsreader,serif;margin:0">{{ f.q }}</h3>
+            <span style="font-size:24px;color:#b4532f;line-height:1">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 24px;font-size:16.5px;line-height:1.65;color:#5a4d44;max-width:72ch">{{ f.a }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <p style="font-size:13px;color:#5a4d44;margin:0">Indicazioni pratiche, non consulenza legale: per il vostro caso chiedete in studio.</p>
+  </div>
+</section>
+
+<section id="contatti" data-screen-label="10 Contatti" style="padding:96px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4532f">Contatti</div>
+      <h2 style="font:600 clamp(34px,4vw,52px)/1.08 Newsreader,serif;margin:0">Parliamone in studio.</h2>
+      <p style="font-size:18px;line-height:1.6;color:#5a4d44;margin:0;max-width:46ch">Il primo parere è gratuito. Raccontateci il condominio: vi diciamo come lo gestiremmo, anche se oggi ha un altro amministratore.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6">
+        <a href="mailto:info@effebiamministrazioni.it" style="font-weight:700">info@effebiamministrazioni.it</a>
+        <span>Via Emilia 168 · 40068 San Lazzaro di Savena (BO)</span>
+        <span style="color:#5a4d44">Lunedì–giovedì · 8:30–17:00</span>
+      </div>
+      <img src="sito-effebi/src/assets/strada-maggiore.webp" alt="Strada Maggiore a Bologna, sotto i portici" data-fx="tilt" style="width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 6px 6px;display:block"></img>
+    </div>
+    <form id="form-contatto" onSubmit="{{ submit }}" style="background:#fff;border:1px solid #e9dfd0;border-radius:12px;padding:36px;display:flex;flex-direction:column;gap:18px;align-self:start">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#eef0e8;color:#3f4a33;border-radius:8px;padding:16px;font-size:15px">Richiesta inviata. Vi rispondiamo entro un giorno lavorativo.</div>
+      </sc-if>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Nome e cognome<input required="" autocomplete="name" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c"></input></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Email<input type="email" required="" autocomplete="email" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c"></input></label>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Indirizzo del condominio<input required="" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c;min-width:0"></input></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Unità<input type="number" min="2" max="300" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c;min-width:0"></input></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Come possiamo aiutarvi?<textarea rows="4" required="" style="border:1px solid #d9ccb8;border-radius:6px;padding:13px 14px;font-size:16px;background:#fbf8f3;color:#2a211c;resize:vertical"></textarea></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:#5a4d44"><input type="checkbox" required="" style="margin-top:3px;accent-color:#b4532f"></input><span>Ho letto l'<a href="#privacy">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato.</span></label>
+      <button type="submit" style="background:#b4532f;color:#fff;border:0;border-radius:6px;padding:16px 24px;font-size:16px;font-weight:700;cursor:pointer;align-self:flex-start" style-hover="background:#2a211c">Invia la richiesta</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer data-screen-label="11 Footer" style="background:#2a211c;color:#e4d9ca;padding:72px 24px 40px">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg viewBox="24 24 82 54" style="width:40px;height:26px" aria-hidden="true"><path fill="#F6F1E9" d="M24 78L24 36C24 29.37 29.37 24 36 24C42.63 24 48 29.37 48 36L48 78ZM53 78L53 36C53 29.37 58.37 24 65 24C71.63 24 77 29.37 77 36L77 78ZM82 78L82 36C82 29.37 87.37 24 94 24C100.63 24 106 29.37 106 36L106 78Z"></path></svg>
+          <span style="font:600 26px/1 Newsreader,serif;color:#f6f1e9">EffeBi</span>
+        </div>
+        <p style="font:500 italic 18px/1.4 Newsreader,serif;margin:0;color:#f6f1e9">Il condominio, finalmente trasparente.</p>
+        <p style="font-size:13px;margin:0;color:#c9b8a6">Energia e lavori tecnici in collaborazione con <a href="https://eniminds.com/" style="color:#e4d9ca">Eniminds</a>.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8a6">Studio</span>
+        <a href="mailto:info@effebiamministrazioni.it" style="color:#f6f1e9">info@effebiamministrazioni.it</a>
+        <span>Via Emilia 168, 40068 San Lazzaro di Savena (BO)</span>
+        <span>Lun–Gio 8:30–17:00</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8a6">Zone servite</span>
+        <span style="line-height:1.6">Bologna · San Lazzaro di Savena · Ozzano dell'Emilia · Castel San Pietro Terme · Castenaso · Pianoro · Casalecchio di Reno</span>
+      </div>
+      <div id="privacy" style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+        <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9b8a6">Informazioni legali</span>
+        <a href="#privacy" style="color:#f6f1e9">Privacy policy</a>
+        <a href="#privacy" style="color:#f6f1e9">Cookie policy</a>
+        <a href="https://www.paginegialle.it/studioeffebiamministrazionicondominiali-sanlazzarodisavena" style="color:#f6f1e9">Scheda PagineGialle</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid #4a3d35;padding-top:24px;font-size:12.5px;line-height:1.6;color:#c9b8a6;display:flex;flex-direction:column;gap:8px">
+      <span>© 2026 EffeBi Amministrazioni Condominiali di Francesca Borelli · P.IVA 03659601201</span>
+      <span>Fotografie via Wikimedia Commons, licenza CC BY-SA: GFreihalter, Puscas Vadim, Agnese.pi, MarkPagl, ALEXFUSEALBA.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { plan: 1, units: 12, faq: 0, tab: 0, sent: false };
+  componentDidMount() { this._t = setTimeout(() => { this.initFx(); this.initPortal().catch(e => console.warn('Portale 3D non disponibile', e)); }, 60); }
+  componentWillUnmount() { this._dead = true; if (this._pwait) this._pwait.disconnect(); clearTimeout(this._t); clearInterval(this._vi); if (this._off) this._off(); if (this._poff) this._poff(); }
+  pData() {
+    if (this._pd) return this._pd;
+    const sur = ['Rossi','Bianchi','Neri','Gallo','Ferri','Conti','Marchi','Serra','Testa','Villa','Greco','Bruni','Costa','Fabbri','Rinaldi','Barbieri','Lodi','Pace','Sala','Monti'];
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const units = []; let w = 0;
+    for (let f = 1; f <= 5; f++) for (let k = 0; k < 4; k++) { const wt = (k < 2 ? 1.15 : 0.9) * (1 + f * 0.04); w += wt; units.push({ i: units.length, n: units.length + 1, f, k, fam: 'Fam. ' + sur[units.length][0] + '.', wt }); }
+    const pay = { 3: 'due', 8: 'late', 11: 'due', 15: 'late', 17: 'due' };
+    const votes = ['si','si','no','si','del','si','si','no','si','si','ast','si','no','si','si','del','si','no','si','si'];
+    let acc = 0;
+    units.forEach((u, i) => {
+      u.mill = i === 19 ? 1000 - acc : Math.round(u.wt / w * 1000); if (i < 19) acc += u.mill;
+      u.pay = pay[i] || 'ok'; u.kwh = Math.round(140 + rnd() * 260);
+      u.hist = Array.from({ length: 6 }, () => Math.round(u.kwh * (0.72 + rnd() * 0.5))); u.vote = votes[i];
+    });
+    const tickets = [
+      { i: 0, t: 'Infiltrazione dal tetto', where: 'Copertura', st: 2, at: 'roof' },
+      { i: 1, t: 'Ascensore fermo al 3° piano', where: 'Vano ascensore · 3° piano', st: 1, at: 'core' },
+      { i: 2, t: 'Luce autorimessa spenta', where: 'Autorimessa', st: 3, at: 'ground' },
+      { i: 3, t: 'Citofono interno 10', where: 'Interno 10 · 3° piano', st: 0, at: 'unit', unit: 9 }
+    ];
+    const order = [4, 12, 0, 17, 9, 2, 15, 7, 19, 11, 5, 14, 1, 8, 18, 3, 10, 6, 16, 13];
+    return (this._pd = { units, tickets, order });
+  }
+  pColor(u, L, voted) {
+    if (L === 0) return { ok: 0x6f7d5c, due: 0xd9b07a, late: 0xb4532f }[u.pay];
+    if (L === 1) return u.i === 9 ? 0xd98a6a : 0xe9dfd0;
+    if (L === 2) { const t = Math.min(1, Math.max(0, (u.kwh - 140) / 260)); const a = [0xf1, 0xe6, 0xd6], b = [0xb4, 0x53, 0x2f]; return a.map((v, j) => Math.round(v + (b[j] - v) * t)).reduce((x, v) => x * 256 + v, 0); }
+    if (!voted.has(u.i)) return 0x6b5d53;
+    return { si: 0x6f7d5c, del: 0x9aa886, no: 0xb4532f, ast: 0xb8aca0 }[u.vote];
+  }
+  pVoteStats() {
+    const d = this.pData(), n = this.state.pVoted || 0, set = new Set(d.order.slice(0, n));
+    let yes = 0, no = 0, ast = 0, mill = 0;
+    d.units.forEach(u => { if (!set.has(u.i)) return; mill += u.mill; if (u.vote === 'si' || u.vote === 'del') yes += u.mill; else if (u.vote === 'no') no += u.mill; else ast += u.mill; });
+    return { set, n, yes, no, ast, mill };
+  }
+  portalVals() {
+    const s = this.state, d = this.pData(), L = s.pLayer || 0, sel = s.pSel || null;
+    const U = sel && sel[0] === 'u' ? d.units[+sel.slice(1)] : null, T = sel && sel[0] === 't' ? d.tickets[+sel.slice(1)] : null;
+    const eur = v => '€ ' + Math.round(v).toLocaleString('it-IT');
+    const ink = '#2a211c', ok = '#6f7d5c', warn = '#b4532f', due = '#8a6236';
+    const payL = { ok: ['Pagata', ok], due: ['In scadenza', due], late: ['In ritardo', warn] };
+    const voteL = { si: ['Favorevole', ok], del: ['Favorevole (delega)', ok], no: ['Contrario', warn], ast: ['Astenuto', '#5a4d44'] };
+    const stepsL = ['Aperta', 'Tecnico assegnato', 'In lavorazione', 'Chiusa'];
+    const V = this.pVoteStats(), vs = s.pVote || 'idle';
+    const names = ['Rendiconti', 'Segnalazioni', 'Consumi', 'Assemblee'];
+    const r = { pLayers: names.map((t, i) => ({ t, n: '0' + (i + 1), sel: i === L, bg: i === L ? ink : '#fff', fg: i === L ? '#f6f1e9' : ink, bd: i === L ? ink : '#d9ccb8', pick: () => this.setState({ pLayer: i, pSel: null }) })) };
+    const paid = d.units.filter(u => u.pay === 'ok').length, avg = Math.round(d.units.reduce((a, u) => a + u.kwh, 0) / 20);
+    r.pKpis = [
+      [{ l: 'Saldo cassa', v: '€ 18.420', c: ink }, { l: 'Rate pagate', v: paid + ' su 20', c: ok }, { l: 'In ritardo', v: '2', c: warn }],
+      [{ l: 'Aperte', v: '3', c: warn }, { l: 'Chiuse nel mese', v: '7', c: ok }, { l: 'Tempo medio', v: '36 h', c: ink }],
+      [{ l: 'Parti comuni', v: '1.840 kWh', c: ink }, { l: 'vs ottobre 2025', v: '−12%', c: ok }, { l: 'Media interni', v: avg + ' kWh', c: ink }],
+      [{ l: 'Votanti', v: V.n + ' su 20', c: ink }, { l: 'Favorevoli', v: V.yes + '‰', c: ok }, { l: 'Esito', v: vs === 'done' ? (V.yes > 500 ? 'Approvato' : 'Respinto') : vs === 'running' ? 'In corso' : 'Da votare', c: vs === 'done' ? (V.yes > 500 ? ok : warn) : ink }]
+    ][L];
+    r.pLegend = [
+      [{ c: '#6f7d5c', l: 'Pagata' }, { c: '#d9b07a', l: 'In scadenza' }, { c: '#b4532f', l: 'In ritardo' }],
+      [{ c: '#b4532f', l: 'Segnalazione aperta' }, { c: '#6f7d5c', l: 'Chiusa' }],
+      [{ c: '#f1e6d6', l: 'Consumo basso' }, { c: '#b4532f', l: 'Consumo alto' }],
+      [{ c: '#6f7d5c', l: 'Favorevole' }, { c: '#b4532f', l: 'Contrario' }, { c: '#b8aca0', l: 'Astenuto' }, { c: '#6b5d53', l: 'Non ancora votato' }]
+    ][L];
+    r.pExplode = !!s.pExplode; r.pExplodeBg = s.pExplode ? '#b4532f' : 'transparent';
+    r.pToggleExplode = () => this.setState({ pExplode: !s.pExplode });
+    r.pReset = () => { this.setState({ pSel: null, pExplode: false }); if (this._preset) this._preset(); };
+    r.pHasBars = false; r.pHasSteps = false; r.pIsVote = false; r.pHasList = false; r.pBars = []; r.pSteps = []; r.pList = []; r.pRows = [];
+    r.pYesW = (V.yes / 10) + '%';
+    r.pVoteLabel = vs === 'running' ? 'Votazione in corso…' : vs === 'done' ? 'Ripeti la votazione' : 'Avvia la votazione';
+    r.pStartVote = () => {
+      if (this.state.pVote === 'running') return;
+      clearInterval(this._vi); this.setState({ pVote: 'running', pVoted: 0 });
+      this._vi = setInterval(() => { const n = (this.state.pVoted || 0) + 1; if (n >= 20) { clearInterval(this._vi); this.setState({ pVoted: 20, pVote: 'done' }); } else this.setState({ pVoted: n }); }, 260);
+    };
+    if (T) {
+      r.pEyebrow = T.where; r.pTitle = T.t; r.pSub = 'Aperta dal condòmino dall\'app, con foto. Ogni passaggio arriva come notifica.';
+      r.pHasSteps = true; r.pSteps = stepsL.map((l, i) => ({ l, i: i + 1, dot: i < T.st ? ok : i === T.st ? warn : '#d9ccb8', fg: i <= T.st ? ink : '#9b8f84' }));
+      r.pRows = [{ a: 'Stato', b: stepsL[T.st], c: T.st === 3 ? ok : warn }, { a: 'Ticket', b: '#' + (2041 + T.i), c: ink }];
+      return r;
+    }
+    if (U) {
+      r.pEyebrow = 'Interno ' + U.n + ' · ' + U.f + '° piano'; r.pTitle = U.fam;
+      if (L === 0) { r.pSub = 'Estratto conto personale, aggiornato a ogni pagamento.'; r.pRows = [{ a: 'Millesimi', b: U.mill + '‰', c: ink }, { a: 'Quota annuale', b: eur(U.mill * 41.3), c: ink }, { a: 'Rata 5 di 6', b: payL[U.pay][0], c: payL[U.pay][1] }, { a: 'Prossima scadenza', b: '30 novembre', c: ink }]; }
+      if (L === 1) { const t = d.tickets.find(x => x.unit === U.i); r.pSub = t ? 'Una segnalazione aperta per questo interno.' : 'Nessuna segnalazione aperta per questo interno.'; r.pRows = t ? [{ a: t.t, b: stepsL[t.st], c: warn }] : [{ a: 'Segnalazioni aperte', b: 'Nessuna', c: ok }]; }
+      if (L === 2) { const mx = Math.max(...U.hist); r.pSub = 'Consumo stimato dal contatore dell\'interno.'; r.pRows = [{ a: 'Ottobre', b: U.kwh + ' kWh', c: ink }, { a: 'Rispetto alla media', b: (U.kwh >= avg ? '+' : '−') + Math.abs(Math.round((U.kwh / avg - 1) * 100)) + '%', c: U.kwh > avg ? warn : ok }]; r.pHasBars = true; r.pBars = U.hist.map((v, j) => ({ h: Math.round(v / mx * 100) + '%', m: ['mag', 'giu', 'lug', 'ago', 'set', 'ott'][j], c: j === 5 ? '#b4532f' : '#d9ccb8' })); }
+      if (L === 3) { const seen = V.set.has(U.i); r.pSub = 'Punto 3 · Studio fotovoltaico sul tetto.'; r.pRows = [{ a: 'Millesimi', b: U.mill + '‰', c: ink }, { a: 'Voto', b: seen ? voteL[U.vote][0] : 'In attesa', c: seen ? voteL[U.vote][1] : '#9b8f84' }, { a: 'Modalità', b: U.vote === 'del' ? 'Delega' : U.k % 2 ? 'Online' : 'In presenza', c: ink }]; }
+      return r;
+    }
+    if (L === 0) { r.pEyebrow = 'Rendiconto 2026'; r.pTitle = 'Ogni euro, tracciato.'; r.pSub = 'Toccate un appartamento per vedere quota e stato dei pagamenti.'; r.pRows = [{ a: 'Pulizie scale', b: '€ 4.560', c: ink }, { a: 'Energia parti comuni', b: '€ 7.344', c: ink }, { a: 'Manutenzione ascensore', b: '€ 2.940', c: ink }, { a: 'Assicurazione fabbricato', b: '€ 3.120', c: ink }]; }
+    if (L === 1) { r.pEyebrow = 'Segnalazioni'; r.pTitle = '3 aperte, 1 chiusa.'; r.pSub = 'Toccate un segnaposto sull\'edificio o una voce qui sotto.'; r.pHasList = true; r.pList = d.tickets.map(t => ({ t: t.t, s: stepsL[t.st], c: t.st === 3 ? ok : warn, pick: () => this.setState({ pSel: 't' + t.i }) })); }
+    if (L === 2) { r.pEyebrow = 'Consumi · ottobre'; r.pTitle = 'Chi consuma, e quanto.'; r.pSub = 'Più è intenso il colore, più l\'interno consuma. Toccatene uno.'; r.pRows = [{ a: 'Illuminazione scale', b: '−18%', c: ok }, { a: 'Ascensore', b: '−4%', c: ok }, { a: 'Autoclave', b: '+2%', c: warn }]; r.pHasBars = true; r.pBars = [1620, 1580, 1490, 1710, 1930, 1840].map((v, j) => ({ h: Math.round(v / 1930 * 100) + '%', m: ['mag', 'giu', 'lug', 'ago', 'set', 'ott'][j], c: j === 5 ? '#b4532f' : '#d9ccb8' })); }
+    if (L === 3) { r.pEyebrow = 'Assemblea · 14 novembre'; r.pTitle = 'Punto 3 · Fotovoltaico sul tetto.'; r.pSub = 'Voto in presenza e online, conteggiato in millesimi in tempo reale.'; r.pIsVote = true; r.pRows = [{ a: 'Favorevoli', b: V.yes + '‰', c: ok }, { a: 'Contrari', b: V.no + '‰', c: warn }, { a: 'Astenuti', b: V.ast + '‰', c: '#5a4d44' }]; }
+    return r;
+  }
+  async initPortal() {
+    const host = document.querySelector('[data-fx="portal3d"]'), tip = document.querySelector('[data-fx="ptip"]');
+    if (!host) return;
+    await new Promise(res => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); res(); } }, { rootMargin: '400px' }); o.observe(host); this._pwait = o; });
+    if (this._dead) return;
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    const self = this, d = this.pData(), mobile = innerWidth < 768;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = () => Math.max(1, host.clientWidth), H = () => Math.max(1, host.clientHeight);
+    const renderer = new THREE.WebGLRenderer({ antialias: !mobile, alpha: true, powerPreference: mobile ? 'low-power' : 'default' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 2)); renderer.setSize(W(), H(), false);
+    renderer.shadowMap.enabled = !mobile; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
+    host.prepend(renderer.domElement);
+    const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(34, W() / H(), 0.1, 300);
+    scene.add(new THREE.HemisphereLight(0xfff3e2, 0x2a211c, 1.0));
+    const sun = new THREE.DirectionalLight(0xffe6c8, 1.5); sun.position.set(14, 26, 18); sun.castShadow = !mobile; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 20, bottom: -8, near: 1, far: 70 }); scene.add(sun);
+    const rim = new THREE.DirectionalLight(0xd98a6a, 0.6); rim.position.set(-16, 10, -14); scene.add(rim);
+    const root = new THREE.Group(); scene.add(root);
+    const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.8 }, o || {}));
+    const mSlab = M(0xf1e6d6), mCore = M(0x4a3d35), mCol = M(0xb4532f), mGround = M(0x352a24, { roughness: 1 });
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(26, 72), mGround); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; ground.receiveShadow = true; root.add(ground);
+    const ringG = new THREE.RingGeometry(9.8, 9.86, 96); const ringM = new THREE.MeshBasicMaterial({ color: 0x6b5d53, transparent: true, opacity: 0.6 });
+    [9.8, 13, 17].forEach(rr => { const g = new THREE.Mesh(new THREE.RingGeometry(rr, rr + 0.05, 128), ringM); g.rotation.x = -Math.PI / 2; root.add(g); });
+    const FH = 2.7, floors = [];
+    const box = (w, h, dd, m, x, y, z, g) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, dd), m); me.position.set(x, y, z); me.castShadow = me.receiveShadow = true; g.add(me); return me; };
+    for (let f = 0; f <= 6; f++) { const g = new THREE.Group(); root.add(g); floors.push(g); }
+    const g0 = floors[0];
+    box(11.4, 0.25, 7.6, mSlab, 0, 0.12, 0, g0);
+    box(10.6, 2.2, 5.4, M(0x5a4a40), 0, 1.35, -0.9, g0);
+    for (let i = 0; i < 6; i++) box(0.45, 2.45, 0.45, mCol, -5.3 + i * 2.12, 1.45, 3.45, g0);
+    const shopM = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffb36b, emissiveIntensity: 0.55 });
+    for (let i = 0; i < 5; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.6), shopM); p.position.set(-4.24 + i * 2.12, 1.15, 1.86); g0.add(p); }
+    const units = d.units.map(u => {
+      const g = floors[u.f];
+      const mat = new THREE.MeshStandardMaterial({ color: 0xe9dfd0, roughness: 0.45, metalness: 0.05, transparent: true, opacity: 0.92, emissive: 0x000000 });
+      const me = box(4.55, 2.2, 3.15, mat, u.k % 2 ? 2.8 : -2.8, 0.25 + 1.1, u.k < 2 ? 1.75 : -1.75, g);
+      const ed = new THREE.LineSegments(new THREE.EdgesGeometry(me.geometry), new THREE.LineBasicMaterial({ color: 0xf6f1e9, transparent: true, opacity: 0.45 }));
+      me.add(ed); me.userData = { id: 'u' + u.i, u, col: new THREE.Color(0xe9dfd0) };
+      return me;
+    });
+    for (let f = 1; f <= 5; f++) { box(11.4, 0.25, 7.6, mSlab, 0, 0.12, 0, floors[f]); box(0.9, 2.2, 2.6, mCore, 0, 1.35, 0, floors[f]); }
+    const roof = floors[6]; box(11.6, 0.3, 7.8, mSlab, 0, 0.15, 0, roof);
+    [[0, 0.55, 3.8, 11.6, 0.5, 0.2], [0, 0.55, -3.8, 11.6, 0.5, 0.2], [5.7, 0.55, 0, 0.2, 0.5, 7.8], [-5.7, 0.55, 0, 0.2, 0.5, 7.8]].forEach(([x, y, z, w, h, dd]) => box(w, h, dd, M(0xb4532f), x, y, z, roof));
+    const pinMat = new THREE.MeshStandardMaterial({ color: 0xb4532f, emissive: 0xb4532f, emissiveIntensity: 0.5, roughness: 0.4 });
+    const pinOk = new THREE.MeshStandardMaterial({ color: 0x6f7d5c, emissive: 0x6f7d5c, emissiveIntensity: 0.4, roughness: 0.4 });
+    const pins = d.tickets.map(t => {
+      const g = new THREE.Group();
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), t.st === 3 ? pinOk : pinMat);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.9, 20), t.st === 3 ? pinOk : pinMat); cone.rotation.x = Math.PI; cone.position.y = -0.55;
+      head.position.y = 0.3; g.add(head, cone);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.62, 40), new THREE.MeshBasicMaterial({ color: t.st === 3 ? 0x6f7d5c : 0xd98a6a, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = -1.05; g.add(ring);
+      head.userData = { id: 't' + t.i, t };
+      let parent = roof, pos = [-2.6, 1.9, 1.2];
+      if (t.at === 'core') { parent = floors[3]; pos = [0, 3.4, 1.6]; }
+      if (t.at === 'ground') { parent = g0; pos = [3.2, 3.2, 2.6]; }
+      if (t.at === 'unit') { parent = floors[3]; pos = [2.8, 3.6, 3.4]; }
+      g.position.set(...pos); parent.add(g); g.userData = { ring, head, base: pos[1] };
+      return g;
+    });
+    const pick = units.concat(pins.map(p => p.userData.head));
+    let rotY = 0.65, rotT = 0.65, phi = 0.42, phiT = 0.42, lastUser = 0, hover = null, running = false, raf = 0, last = performance.now(), time = 0, expl = 0;
+    this._preset = () => { rotT = 0.65; phiT = 0.42; lastUser = performance.now(); };
+    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+    let down = null, moved = false;
+    const el = renderer.domElement;
+    const hit = e => { const r = el.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam); const L = self.state.pLayer || 0; const cand = L === 1 ? pick : units; const h = ray.intersectObjects(cand, false)[0]; return h ? h.object : null; };
+    const tipText = o => {
+      const L = self.state.pLayer || 0, V = self.pVoteStats();
+      if (o.userData.t) return o.userData.t.t + ' · ' + ['Aperta', 'Tecnico assegnato', 'In lavorazione', 'Chiusa'][o.userData.t.st];
+      const u = o.userData.u, base = 'Int. ' + u.n + ' · ' + u.fam + ' · ';
+      if (L === 0) return base + { ok: 'pagata', due: 'in scadenza', late: 'in ritardo' }[u.pay];
+      if (L === 1) return base + (u.i === 9 ? '1 segnalazione' : 'nessuna segnalazione');
+      if (L === 2) return base + u.kwh + ' kWh';
+      return base + (V.set.has(u.i) ? { si: 'favorevole', del: 'favorevole (delega)', no: 'contrario', ast: 'astenuto' }[u.vote] : 'in attesa');
+    };
+    const onDown = e => { down = { x: e.clientX, y: e.clientY, r: rotT, p: phiT }; moved = false; el.setPointerCapture(e.pointerId); host.style.cursor = 'grabbing'; };
+    const onMove = e => {
+      if (down) {
+        const dx = e.clientX - down.x, dy = e.clientY - down.y;
+        if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+        if (moved) { rotT = down.r + dx * 0.008; phiT = Math.min(0.95, Math.max(0.12, down.p + dy * 0.004)); lastUser = performance.now(); }
+      }
+      const o = down && moved ? null : hit(e);
+      hover = o;
+      if (o) { const r = host.getBoundingClientRect(); tip.textContent = tipText(o); tip.style.opacity = '1'; const x = Math.min(r.width - tip.offsetWidth - 8, e.clientX - r.left + 14); tip.style.transform = 'translate(' + x + 'px,' + (e.clientY - r.top - 40) + 'px)'; el.style.cursor = 'pointer'; }
+      else { tip.style.opacity = '0'; el.style.cursor = ''; }
+    };
+    const onUp = e => {
+      host.style.cursor = '';
+      if (down && !moved) { const o = hit(e); self.setState({ pSel: o ? o.userData.id : null }); lastUser = performance.now(); }
+      down = null;
+    };
+    const onLeave = () => { hover = null; tip.style.opacity = '0'; };
+    el.addEventListener('pointerdown', onDown); el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp); el.addEventListener('pointerleave', onLeave);
+    const tmp = new THREE.Color();
+    const frame = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+      const st = self.state, L = st.pLayer || 0, sel = st.pSel || null, V = self.pVoteStats();
+      if (!reduce && !down && now - lastUser > 3500 && !hover) rotT += dt * 0.12;
+      rotY += (rotT - rotY) * Math.min(1, dt * 6); phi += (phiT - phi) * Math.min(1, dt * 6);
+      root.rotation.y = rotY;
+      expl += ((st.pExplode ? 1 : 0) - expl) * Math.min(1, dt * 5);
+      floors.forEach((g, f) => { g.position.y = f * FH + (f > 0 ? (f - 0.6) * expl * 1.7 : 0); });
+      const asp = W() / H(), R = (asp < 1.1 ? 50 / asp * 1.05 : 46) + expl * 8;
+      cam.position.set(0, 9 + Math.sin(phi) * R, Math.cos(phi) * R); cam.lookAt(0, 9.5 + expl * 4.5, 0);
+      units.forEach(me => {
+        const u = me.userData.u, on = sel === me.userData.id, dim = sel && !on;
+        me.userData.col.lerp(tmp.setHex(self.pColor(u, L, V.set)), Math.min(1, dt * 8));
+        me.material.color.copy(me.userData.col);
+        me.material.opacity += ((dim ? 0.28 : 0.92) - me.material.opacity) * Math.min(1, dt * 8);
+        const glow = on ? 0.35 + Math.sin(time * 5) * 0.15 : hover === me ? 0.25 : 0;
+        me.material.emissive.copy(me.userData.col).multiplyScalar(glow);
+        const sc = on ? 1.06 : 1; me.scale.x += (sc - me.scale.x) * Math.min(1, dt * 10); me.scale.z = me.scale.y = me.scale.x;
+      });
+      pins.forEach((p, i) => {
+        p.visible = L === 1;
+        p.position.y = p.userData.base + Math.sin(time * 2 + i) * 0.15;
+        const k = (time * 0.8 + i * 0.3) % 1; p.userData.ring.scale.setScalar(1 + k * 1.6); p.userData.ring.material.opacity = 0.8 * (1 - k);
+        const on = sel === 't' + i; p.scale.setScalar(on ? 1.35 : hover === p.userData.head ? 1.15 : 1);
+      });
+      renderer.render(scene, cam);
+      raf = running ? requestAnimationFrame(frame) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+    io.observe(host);
+    const ro = new ResizeObserver(() => { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.updateProjectionMatrix(); });
+    ro.observe(host);
+    this._poff = () => { running = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); el.removeEventListener('pointerleave', onLeave); renderer.dispose(); el.remove(); };
+  }
+  initFx() {
+    if (this._off) this._off();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = innerWidth < 768, k = mobile ? 0.5 : 1;
+    const q = n => Array.from(document.querySelectorAll('[data-fx="' + n + '"]'));
+    const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const intro = q('intro')[0], slogan = q('slogan')[0], hint = q('hint')[0];
+    const tilts = q('tilt'), energy = q('energy')[0], rises = q('rise');
+    const off = [];
+    if (intro) { if (reduce) intro.style.display = 'none'; else intro.style.height = mobile ? '220vh' : '300vh'; }
+    const pc = q('pcanvas')[0], pctx = pc ? pc.getContext('2d') : null;
+    const AV = [246, 241, 233], FR = [[180, 83, 47], [166, 74, 41]], FLOOR = [217, 204, 184], CEIL = [143, 74, 45], WL = [199, 154, 124], WR = [185, 138, 108], CAP = [241, 230, 214];
+    const mix = (c, t) => 'rgb(' + c.map((v, j) => Math.round(v + (AV[j] - v) * t)).join(',') + ')';
+    const NF = 8, D = 600, NEAR = 140;
+    const drawPortico = p => {
+      const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2), w = pc.clientWidth, h = pc.clientHeight;
+      if (pc.width !== Math.round(w * dpr) || pc.height !== Math.round(h * dpr)) { pc.width = Math.round(w * dpr); pc.height = Math.round(h * dpr); }
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sc = Math.max(w / 1440, h / 900) * (mobile ? 1.25 : 1), cx = w / 2, cy = h / 2, cam = p * (NF * D + 900);
+      const S = d => 900 * sc / d, P = (X, Y, d) => [cx + X * S(d), cy + Y * S(d)];
+      const fog = d => cl((d - 900) / (NF * D)) * 0.8, dF = i => 1200 + i * D - cam;
+      const quad = (pts, col) => { pctx.fillStyle = col; pctx.beginPath(); pts.forEach((pt, j) => j ? pctx.lineTo(pt[0], pt[1]) : pctx.moveTo(pt[0], pt[1])); pctx.closePath(); pctx.fill(); };
+      const seg = (d1, d2) => {
+        if (d2 <= NEAR) return; d1 = Math.max(d1, NEAR); const t = fog((d1 + d2) / 2);
+        quad([P(-1200, 800, d1), P(1200, 800, d1), P(1200, 800, d2), P(-1200, 800, d2)], mix(FLOOR, t));
+        quad([P(-1200, -800, d1), P(1200, -800, d1), P(1200, -800, d2), P(-1200, -800, d2)], mix(CEIL, t));
+        quad([P(-1200, -800, d1), P(-1200, 800, d1), P(-1200, 800, d2), P(-1200, -800, d2)], mix(WL, t));
+        quad([P(1200, -800, d1), P(1200, 800, d1), P(1200, 800, d2), P(1200, -800, d2)], mix(WR, t));
+      };
+      pctx.fillStyle = '#f6f1e9'; pctx.fillRect(0, 0, w, h);
+      seg(dF(NF - 1), 7300 - cam);
+      for (let i = NF - 1; i >= 0; i--) {
+        const d = dF(i);
+        if (d > NEAR) {
+          const s = S(d), t = fog(d);
+          pctx.fillStyle = mix(FR[i % 2], t); pctx.beginPath();
+          pctx.rect(cx - 1200 * s, cy - 800 * s, 2400 * s, 1600 * s);
+          pctx.moveTo(cx - 450 * s, cy + 800 * s); pctx.lineTo(cx - 450 * s, cy - 150 * s); pctx.arc(cx, cy - 150 * s, 450 * s, Math.PI, 0, false); pctx.lineTo(cx + 450 * s, cy + 800 * s); pctx.closePath();
+          pctx.fill('evenodd');
+          pctx.fillStyle = mix(CAP, t); pctx.fillRect(cx - 480 * s, cy - 170 * s, 60 * s, 34 * s); pctx.fillRect(cx + 420 * s, cy - 170 * s, 60 * s, 34 * s);
+        }
+        seg(i > 0 ? dF(i - 1) : 0, d);
+      }
+    };
+    let three = null;
+    const onScroll = () => {
+      const vh = innerHeight;
+      if (intro && !reduce) {
+        const r = intro.getBoundingClientRect(), p = cl(-r.top / (r.height - vh));
+        if (pc && r.bottom > 0 && r.top < vh) drawPortico(p);
+        const sp = cl((p - 0.74) / 0.2);
+        slogan.style.opacity = sp; slogan.style.transform = 'scale(' + (0.9 + 0.1 * sp) + ')';
+        hint.style.opacity = 1 - cl(p * 6);
+      }
+      if (!reduce) tilts.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const c = cl((r.top + r.height / 2 - vh / 2) / vh, -1, 1), a = Math.abs(c), dir = i % 2 ? 1 : -1;
+        el.style.transform = 'perspective(1100px) rotateX(' + (c * 24 * k).toFixed(2) + 'deg) rotateY(' + (c * 16 * dir * k).toFixed(2) + 'deg) translateZ(' + ((1 - a) * 60 * k).toFixed(1) + 'px) scale(' + (0.82 + 0.18 * (1 - a)).toFixed(3) + ')';
+      });
+      if (energy && three) { const r = energy.getBoundingClientRect(); three.setP(cl(-r.top / (r.height - vh))); }
+    };
+    if (!reduce && 'IntersectionObserver' in window) {
+      rises.forEach(el => Object.assign(el.style, { display: 'inline-block', transformOrigin: '50% 100%', transform: 'perspective(700px) rotateX(88deg) translateY(30px)', opacity: '0', transition: 'transform 1200ms cubic-bezier(.16,1,.3,1), opacity 700ms ease' }));
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target; el.style.transitionDelay = (rises.indexOf(el) % 3) * 140 + 'ms';
+        el.style.transform = 'none'; el.style.opacity = '1'; io.unobserve(el);
+      }), { threshold: 0.4 });
+      rises.forEach(el => io.observe(el));
+      off.push(() => io.disconnect());
+    }
+    if (energy) {
+      const host3 = q('stage3d')[0];
+      const lio = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; lio.disconnect(); this.initThree(q('stage3d')[0], q('label'), q('estep'), q('edesc'), { reduce, mobile }) .then(t => { three = t; off.push(() => t.dispose()); onScroll(); }) .catch(e => console.warn('3D non disponibile', e)); }, { rootMargin: '400px' });
+      lio.observe(host3); off.push(() => lio.disconnect());
+    }
+    let raf = 0;
+    const tick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); };
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick);
+    off.push(() => { removeEventListener('scroll', tick); removeEventListener('resize', tick); });
+    onScroll();
+    this._off = () => { off.forEach(f => f()); this._off = null; };
+  }
+  async initThree(host, labels, steps, descs, { reduce, mobile }) {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const W = () => Math.max(1, host.clientWidth), H = () => Math.max(1, host.clientHeight);
+    const renderer = new THREE.WebGLRenderer({ antialias: !mobile, alpha: true, powerPreference: mobile ? 'low-power' : 'default' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 2));
+    renderer.setSize(W(), H(), false);
+    renderer.shadowMap.enabled = !mobile; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
+    host.prepend(renderer.domElement);
+    const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x2a211c, 70, 140);
+    const cam = new THREE.PerspectiveCamera(32, W() / H(), 0.1, 400);
+    scene.add(new THREE.HemisphereLight(0xfff1dc, 0x3a2a20, 0.85));
+    const sun = new THREE.DirectionalLight(0xffe2bf, 1.7); sun.position.set(22, 34, 26); sun.castShadow = !mobile;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 }); scene.add(sun);
+    const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85 }, o || {}));
+    const mWall = M(0xb4532f), mWall2 = M(0x9b4527), mTrim = M(0xf1e6d6), mInner = M(0x7a3a22), mShut = M(0x6f7d5c), mGround = M(0x3a2e27, { roughness: 1 }), mN1 = M(0xc58a5e), mN2 = M(0xd8b48a);
+    const root = new THREE.Group(); scene.add(root);
+    const bld = new THREE.Group(); root.add(bld);
+    const box = (w, h, d, m, x, y, z, g) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); me.position.set(x, y, z); me.castShadow = me.receiveShadow = true; (g || bld).add(me); return me; };
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(48, 64), mGround); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
+    const BW = 14, GH = 3.8, FH = 2.7, NF = 4, FRONT = 6.5, TOP = GH + NF * FH;
+    box(BW - 0.4, GH, 8, mInner, 0, GH / 2, -0.5);
+    box(BW, NF * FH, 11, mWall, 0, GH + NF * FH / 2, 1);
+    box(BW, 0.15, 3.2, mTrim, 0, 0.075, 5);
+    const nA = 6, span = BW / nA, r = 0.82;
+    const sh = new THREE.Shape(); sh.moveTo(-BW / 2, 0); sh.lineTo(BW / 2, 0); sh.lineTo(BW / 2, GH); sh.lineTo(-BW / 2, GH); sh.lineTo(-BW / 2, 0);
+    for (let i = 0; i < nA; i++) { const cx = -BW / 2 + span * (i + 0.5), top = GH - 0.5; const h = new THREE.Path(); h.moveTo(cx - r, 0.02); h.lineTo(cx + r, 0.02); h.lineTo(cx + r, top - r); h.absarc(cx, top - r, r, 0, Math.PI, false); h.lineTo(cx - r, 0.02); sh.holes.push(h); }
+    const arc = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.7, bevelEnabled: false }), mWall); arc.position.set(0, 0, FRONT - 0.7); arc.castShadow = arc.receiveShadow = true; bld.add(arc);
+    for (let i = 0; i <= nA; i++) box(0.5, 0.2, 0.8, mTrim, -BW / 2 + span * i, GH - 0.5 - r * 2 + 0.4, FRONT - 0.3);
+    for (let f = 0; f <= NF; f++) box(BW + 0.2, 0.18, 0.22, mTrim, 0, GH + f * FH, FRONT + 0.05);
+    box(BW + 0.7, 0.5, 11.7, mTrim, 0, TOP + 0.25, 1);
+    box(BW, 0.5, 0.2, mWall2, 0, TOP + 0.75, FRONT - 0.1); box(BW, 0.5, 0.2, mWall2, 0, TOP + 0.75, -4.4);
+    const mWin = [], wins = [];
+    for (let f = 0; f < NF; f++) {
+      const mw = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffc98a, emissiveIntensity: 0, roughness: 0.35 }); mWin.push(mw);
+      for (let c = 0; c < 5; c++) {
+        const x = -BW / 2 + (c + 0.5) * BW / 5, y = GH + f * FH + FH * 0.52;
+        box(1.2, 1.8, 0.06, mTrim, x, y, FRONT + 0.02);
+        const g = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.55), mw); g.position.set(x, y, FRONT + 0.06); bld.add(g); wins.push(g.position);
+        box(0.42, 1.6, 0.05, mShut, x - 0.85, y, FRONT + 0.04); box(0.42, 1.6, 0.05, mShut, x + 0.85, y, FRONT + 0.04);
+      }
+      for (let c = 0; c < 4; c++) {
+        const z = -3.5 + c * 2.6, y = GH + f * FH + FH * 0.52;
+        box(0.06, 1.8, 1.2, mTrim, BW / 2 + 0.02, y, z);
+        const g = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.55), mw); g.rotation.y = Math.PI / 2; g.position.set(BW / 2 + 0.06, y, z); bld.add(g);
+      }
+    }
+    const mShop = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffb36b, emissiveIntensity: 0.6 });
+    for (let i = 0; i < nA; i++) { const g = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.2), mShop); g.position.set(-BW / 2 + span * (i + 0.5), 1.2, 3.52); bld.add(g); }
+    const mPanel = new THREE.MeshStandardMaterial({ color: 0x1d2a3d, metalness: 0.6, roughness: 0.28, emissive: 0x0b1626 });
+    const panels = [];
+    for (let rr = 0; rr < 3; rr++) for (let c = 0; c < 6; c++) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.07, 1.15), mPanel);
+      p.rotation.x = -0.38; p.castShadow = true; p.userData.y = TOP + 1.05; p.position.set(-BW / 2 + 1.5 + c * 2.2, p.userData.y + 9, -2.6 + rr * 2.7); p.visible = false;
+      bld.add(p); panels.push(p);
+    }
+    const nb = [];
+    const mNw = new THREE.MeshStandardMaterial({ color: 0x241b16, emissive: 0xffc98a, emissiveIntensity: 0 });
+    [[-17, 9, 9, 0.5, mN1], [17, 7.5, 8, 1, mN2]].forEach(([x, h, w, z, m]) => {
+      box(w, h, 9, m, x, h / 2, z, root); box(w + 0.4, 0.35, 9.4, mTrim, x, h + 0.17, z, root);
+      for (let f = 0; f < Math.floor(h / 2.6); f++) for (let c = 0; c < 3; c++) { const g = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), mNw); g.position.set(x - w / 2 + (c + 0.5) * w / 3, 1.6 + f * 2.6, z + 4.52); root.add(g); }
+      nb.push(new THREE.Vector3(x, h + 0.5, z));
+    });
+    const src = new THREE.Vector3(0, TOP + 1.4, 0.5);
+    const targets = [wins[2], wins[7], wins[12], wins[17], wins[5], wins[14]].map(v => v.clone()).concat(nb);
+    const curves = targets.map(t => { const mid = src.clone().lerp(t, 0.5); mid.y += 5 + Math.abs(t.x) * 0.15; return new THREE.QuadraticBezierCurve3(src, mid, t); });
+    const mFlow = new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: 0 });
+    const mTube = new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: 0 });
+    const K = mobile ? 4 : 7, dots = [];
+    curves.forEach((cv, ci) => {
+      const tb = new THREE.Mesh(new THREE.TubeGeometry(cv, 40, 0.035, 6, false), mTube); root.add(tb);
+      for (let j = 0; j < K; j++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), mFlow); d.userData = { cv, off: j / K + ci * 0.13 }; root.add(d); dots.push(d); }
+    });
+    const anchors = [new THREE.Vector3(0, TOP + 3.2, 0.5), curves[curves.length - 2].getPoint(0.5), new THREE.Vector3(BW / 4, GH + 4, FRONT)];
+    const showAt = [0.5, 0.66, 0.8];
+    let target = reduce ? 1 : 0, cur = target, running = false, raf = 0, last = performance.now(), time = 0;
+    const update = () => {
+      root.rotation.y = -0.95 + ease(cl(cur / 0.9)) * 1.25;
+      const s = 0.9 + 0.1 * ease(cl(cur / 0.15)); bld.scale.setScalar(s);
+      const asp = W() / H(), fit = asp < 1.4 ? 1.4 / asp : 1;
+      const rad = Math.min(130, ((mobile ? 58 : 46) - cur * 6) * fit);
+      cam.position.set(0, 11 + cur * 7, rad); cam.lookAt(0, 7.5, 0);
+      mWin.forEach((m, f) => { m.emissiveIntensity = 1.7 * ease(cl((cur - 0.15 - f * 0.055) / 0.08)); });
+      mNw.emissiveIntensity = 1.2 * ease(cl((cur - 0.64) / 0.1));
+      panels.forEach((p, j) => { const t = cl((cur - 0.4 - j * 0.009) / 0.1); p.visible = t > 0; p.position.y = p.userData.y + 9 * (1 - ease(t)); });
+      const fo = cl((cur - 0.62) / 0.08);
+      mTube.opacity = 0.28 * fo; mFlow.opacity = fo;
+      dots.forEach(d => { d.visible = fo > 0; if (fo > 0) d.userData.cv.getPoint((time * 0.22 + d.userData.off) % 1, d.position); });
+      const w = W(), h = H(), v = new THREE.Vector3();
+      labels.forEach((el, i) => {
+        v.copy(anchors[i]); root.localToWorld(v); v.project(cam);
+        const o = ease(cl((cur - showAt[i]) / 0.06));
+        el.style.opacity = o.toFixed(3);
+        const lw = el.offsetWidth, lh = el.offsetHeight, pad = 12;
+        const lx = Math.min(w - lw - pad, Math.max(pad, (v.x * 0.5 + 0.5) * w - lw / 2));
+        const ly = Math.min(h - pad, Math.max(lh + pad, (-v.y * 0.5 + 0.5) * h));
+        el.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + (ly - lh).toFixed(1) + 'px) translateY(' + ((1 - o) * 16).toFixed(1) + 'px)';
+      });
+      const act = cur < 0.12 ? -1 : cur < 0.4 ? 0 : cur < 0.62 ? 1 : cur < 0.78 ? 2 : 3;
+      steps.forEach((el, i) => { el.style.opacity = i === act ? '1' : '.35'; });
+      if (mobile) descs.forEach((el, i) => { el.style.display = i === act ? '' : 'none'; });
+      renderer.render(scene, cam);
+    };
+    const loop = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+      cur += (target - cur) * Math.min(1, dt * 10);
+      if (Math.abs(target - cur) < 0.002) cur = target;
+      update();
+      raf = running ? requestAnimationFrame(loop) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: '100px' });
+    io.observe(host);
+    const ro = new ResizeObserver(() => { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.updateProjectionMatrix(); update(); });
+    ro.observe(host);
+    update();
+    return {
+      setP: p => { if (!reduce) target = p; },
+      dispose: () => { running = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); renderer.domElement.remove(); }
+    };
+  }
+  renderVals() {
+    const P = [
+      { name: "Essenziale", price: 84, popular: false, tagline: "Ordine e conti sempre in regola.", features: ["Contabilità, preventivo e rendiconto annuale", "Assemblea ordinaria, in presenza o online", "Portale e app condòmini 24/7", "Pagamento digitale delle rate", "Registri obbligatori digitali", "Assistenza in orario d'ufficio"] },
+      { name: "Completo", price: 108, popular: true, tagline: "Manutenzioni ed emergenze sotto controllo.", features: ["Tutto il piano Essenziale", "Fino a 2 assemblee straordinarie", "Manutenzioni con ticket e foto", "Reperibilità h24 per le emergenze", "Controllo bollette e contratti fornitori", "Recupero crediti stragiudiziale", "Report trimestrale per il consiglio"] },
+      { name: "Energia+", price: 132, popular: false, tagline: "Risparmio energetico e valore per l'edificio.", features: ["Tutto il piano Completo", "Diagnosi energetica con Eniminds", "Rinegoziazione forniture luce e gas", "Monitoraggio dei consumi", "Studio fotovoltaico e CER", "Consulenza su bonus e pratiche edilizie", "Referente dedicato"] }
+    ];
+    const s = this.state;
+    const T = [
+      { title: "Rendiconti", desc: "Spese divise per voce e millesimi, fatture scaricabili, estratto conto personale.", kpis: [{ l: "Saldo cassa", v: "€ 18.420" }, { l: "Rate incassate", v: "94%" }, { l: "Spese anno", v: "€ 41.300" }], rows: [{ a: "Pulizie scale · ottobre", b: "€ 380", c: "#2a211c" }, { a: "Energia parti comuni", b: "€ 612", c: "#2a211c" }, { a: "Manutenzione ascensore", b: "€ 245", c: "#2a211c" }, { a: "Rata 4/6 · interno 3", b: "Pagata", c: "#6f7d5c" }] },
+      { title: "Segnalazioni", desc: "Un guasto si segnala in 30 secondi, con foto, e si segue fino alla chiusura.", kpis: [{ l: "Aperte", v: "2" }, { l: "Chiuse nel mese", v: "7" }, { l: "Tempo medio", v: "36 h" }], rows: [{ a: "Luce cortile spenta", b: "In corso", c: "#b4532f" }, { a: "Perdita garage box 4", b: "Tecnico fissato", c: "#b4532f" }, { a: "Citofono interno 8", b: "Risolta", c: "#6f7d5c" }, { a: "Cancello automatico", b: "Risolta", c: "#6f7d5c" }] },
+      { title: "Assemblee", desc: "Convocazione, deleghe e voto da remoto. Il verbale arriva in giornata.", kpis: [{ l: "Prossima", v: "14 nov" }, { l: "Deleghe", v: "5" }, { l: "Quorum", v: "612‰" }], rows: [{ a: "Approvazione rendiconto 2025", b: "OdG 1", c: "#2a211c" }, { a: "Preventivo facciata", b: "OdG 2", c: "#2a211c" }, { a: "Studio fotovoltaico", b: "OdG 3", c: "#2a211c" }, { a: "Varie ed eventuali", b: "OdG 4", c: "#2a211c" }] },
+      { title: "Consumi", desc: "Consumi comuni confrontati con l'anno precedente, con i consigli degli energy manager.", kpis: [{ l: "kWh mese", v: "1.840" }, { l: "vs 2025", v: "−12%" }, { l: "Costo medio", v: "0,24 €" }], rows: [{ a: "Illuminazione scale", b: "−18%", c: "#6f7d5c" }, { a: "Ascensore", b: "−4%", c: "#6f7d5c" }, { a: "Autoclave", b: "+2%", c: "#b4532f" }, { a: "Cancelli e citofoni", b: "−9%", c: "#6f7d5c" }] }
+    ];
+    const F = [
+      ["Come si cambia amministratore di condominio?", "Serve una delibera dell'assemblea approvata dalla maggioranza degli intervenuti che rappresenti almeno 500 millesimi (art. 1136 c.c.). Vi affianchiamo dalla richiesta di convocazione al passaggio di consegne con il precedente amministratore."],
+      ["Il primo incontro è gratuito?", "Sì. Analizziamo la situazione del condominio anche se oggi è gestito da un altro amministratore e, se lo desiderate, prepariamo un preventivo da presentare agli altri condòmini."],
+      ["Cosa è incluso nel compenso?", "Dipende dal piano: da 84 € per unità all'anno. Alla nomina ricevete l'elenco analitico di tutte le voci (art. 1129 c.c.): nessun costo non concordato."],
+      ["Dove consulto i documenti del condominio?", "Ogni condòmino ha un accesso personale a portale e app: rendiconti, verbali, fatture, regolamento ed estratto conto, 24 ore su 24."],
+      ["Cosa succede in caso di guasto o emergenza?", "Aprite una segnalazione dall'app con foto e la seguite fino alla chiusura. Nei piani Completo ed Energia+ c'è la reperibilità h24 per le urgenze."],
+      ["Come si riducono i costi energetici?", "Con Eniminds analizziamo le bollette delle parti comuni, rinegoziamo le forniture e valutiamo efficientamento, fotovoltaico e Comunità Energetiche, con costi e ritorno chiari in assemblea."],
+      ["Le assemblee si possono fare online?", "Sì, se previsto dal regolamento o con il consenso della maggioranza (art. 66 disp. att. c.c.). Organizziamo assemblee online e ibride con verbale in giornata."],
+      ["Gestite anche piccoli condomini?", "Sì. Fino a otto condòmini l'amministratore non è obbligatorio: proponiamo un servizio su misura a canone fisso."]
+    ];
+    const cur = P[s.plan];
+    const eur = v => v.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    return {
+      frames: Array.from({ length: 8 }, (_, i) => ({ z: "translateZ(" + (-i * 600 - 300) + "px)", fill: i % 2 ? "#a64a29" : "#b4532f" })),
+      services: [
+        { n: "01", t: "Amministrazione condominiale", d: "Contabilità, assemblee e fornitori, con compensi da listino e rendiconti leggibili." },
+        { n: "02", t: "Gestione affitti", d: "Entrate e uscite per ogni unità, con rendiconto per voce." },
+        { n: "03", t: "Pratiche tecniche e catastali", d: "Architetti, ingegneri e termotecnici in studio per lavori e bonus." },
+        { n: "04", t: "Energia", d: "Diagnosi, forniture e Comunità Energetiche, in collaborazione con Eniminds." },
+        { n: "05", t: "Portale per i condòmini", d: "Documenti, segnalazioni e pagamenti dal telefono, 24 ore su 24." }
+      ],
+      steps: [
+        { when: "Giorno 1", t: "Il primo parere", d: "Ci raccontate il condominio. Valutiamo conti, contratti e stato dell'edificio, senza impegno.", img: "sito-effebi/src/assets/team-studio.webp", alt: "Lo studio durante una consulenza" },
+        { when: "Entro 48 ore", t: "Il preventivo", d: "Un'offerta analitica, voce per voce, pronta per il consiglio e l'assemblea.", img: "sito-effebi/src/assets/portico-santostefano.webp", alt: "Arcate del portico di Santo Stefano" },
+        { when: "Prima assemblea", t: "La nomina", d: "Vi affianchiamo in convocazione e delibera, con le maggioranze di legge.", img: "sito-effebi/src/assets/portico-sanluca.webp", alt: "Il portico di San Luca" },
+        { when: "Entro 30 giorni", t: "Le consegne", d: "Recuperiamo documenti e contabilità dal precedente amministratore e attiviamo l'app.", img: "sito-effebi/src/assets/castel-britti.webp", alt: "Un edificio del territorio" }
+      ],
+      ...this.portalVals(),
+      planChips: P.map((p, i) => ({ name: p.name, price: p.price, sel: i === s.plan, bg: i === s.plan ? "#b4532f" : "#fff", fg: i === s.plan ? "#fff" : "#2a211c", bd: i === s.plan ? "#b4532f" : "#d9ccb8", pick: () => this.setState({ plan: i }) })),
+      units: s.units,
+      setUnits: e => this.setState({ units: Number(e.target.value) }),
+      planName: cur.name, planPrice: cur.price, total: eur(cur.price * s.units),
+      plans: P.map(p => ({ ...p, bg: p.popular ? "#f6f1e9" : "#fff", bd: p.popular ? "#b4532f" : "#e9dfd0" })),
+      reviews: [
+        { q: "La signora Francesca assiste il nostro condominio di 12 famiglie da circa 3 anni con professionalità, presenza costante e trasparenza assoluta.", a: "Calypso I.", c: "condominio di 12 famiglie" },
+        { q: "Ho ricevuto risposte esaustive e immediate. Porterò sicuramente un suo preventivo all'attenzione degli altri condòmini.", a: "Roberto M.", c: "parere gratuito in studio" }
+      ],
+      faqs: F.map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? "−" : "+", toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      sent: s.sent,
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

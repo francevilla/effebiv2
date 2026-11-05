@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Manrope:wght@400;500;700&family=Archivo:wdth,wght@75..100,500;75..100,800&family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"><style>body{margin:0;background:#efede8;font-family:Manrope,system-ui,sans-serif;color:#1c1b19}a{color:#1c1b19}a:hover{color:#8a5a2b}.dv-turn{padding:44px 48px 36px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.6)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:24px 0 0;font:13px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.55)}</style></helmet>
+
+<section class="dv-turn" id="step1" data-screen-label="01 Analisi">
+  <div style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#8a5a2b;margin-bottom:10px">PASSO 1 DI 3 · ANALISI DEL SITO ATTUALE</div>
+  <h1 style="font:600 44px/1.05 Newsreader,serif;margin:0 0 14px;max-width:900px;text-wrap:pretty">La promessa c'è già: «amministrazione condominiale, finalmente trasparente». L'identità visiva non la sostiene ancora.</h1>
+  <p style="font-size:16px;line-height:1.55;max-width:760px;margin:0 0 32px;color:#4a4740;text-wrap:pretty">Ho guardato effebiamministrazioni.it e il logo temporaneo che hai caricato. Ecco cosa funziona e cosa conviene cambiare prima di disegnare il logo.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1240px">
+    <div style="background:#fff;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="font:700 13px Manrope;letter-spacing:.06em;color:#3d6b3f">COSA FUNZIONA</div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5">
+        <div><strong>Il pay-off è forte.</strong> «Finalmente trasparente» parla del primo problema di chi vive in condominio: non capire dove finiscono i soldi.</div>
+        <div><strong>Il radicamento locale.</strong> La foto con i colori del centro bolognese e «San Lazzaro di Savena · Bologna» comunicano vicinanza.</div>
+        <div><strong>Un colore riconoscibile.</strong> Il quadrato ocra si nota e si ricorda.</div>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="font:700 13px Manrope;letter-spacing:.06em;color:#a3402a">COSA FRENA</div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5">
+        <div><strong>Il nome è confuso.</strong> Nel sito c'è «Studio EffeBi × Eniminds», tu mi hai scritto «Effebi Amministrazioni Condominiali». Un condòmino deve ricordare un solo nome.</div>
+        <div><strong>L'icona della casa è generica.</strong> La usano tutte le agenzie immobiliari e non dice nulla di te.</div>
+        <div><strong>Nero e oro fanno pensare al lusso e al mondo immobiliare,</strong> non alla trasparenza. Anche il carattere stretto e pesante risulta più aggressivo che rassicurante.</div>
+      </div>
+    </div>
+    <div style="background:#1c1b19;color:#f3efe6;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="font:700 13px Manrope;letter-spacing:.06em;color:#d9b469">ATTENZIONE TECNICA</div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5">
+        <div>Leggendo la pagina dall'esterno trovo solo il titolo: i testi probabilmente vengono caricati via JavaScript. Google potrebbe non vederli, e per chi cerca «amministratore condominio San Lazzaro» è un rischio concreto.</div>
+        <div style="color:#bdb6a6">Lo affrontiamo dopo il brandbook. Ora te lo segnalo soltanto.</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <div style="font:500 11px 'JetBrains Mono',monospace;color:#7a766c">LOGO ATTUALE (TEMPORANEO)</div>
+    <div style="background:#0b0b0b;padding:14px 20px;border-radius:6px;display:flex;align-items:center;gap:12px">
+      <div style="width:30px;height:30px;background:#c9a55a;border-radius:3px"></div>
+      <div style="font:800 18px Archivo;font-stretch:80%;color:#fff">Studio EffeBi <span style="color:#888">×</span> Eniminds</div>
+    </div>
+  </div>
+</section>
+
+<section class="dv-turn" id="step2" data-screen-label="02 Strategia">
+  <div style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#8a5a2b;margin-bottom:10px">PASSO 2 DI 3 · STRATEGIA DI BRAND</div>
+  <h2 style="font:600 36px/1.1 Newsreader,serif;margin:0 0 24px;max-width:900px">Prima la strategia, poi il logo. Il logo serve a dire questa frase senza scriverla.</h2>
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:1176px;margin-bottom:20px">
+    <div style="font:700 12px Manrope;letter-spacing:.06em;color:#7a766c;margin-bottom:10px">POSIZIONAMENTO PROPOSTO</div>
+    <div style="font:500 24px/1.4 Newsreader,serif;text-wrap:pretty">Per i condòmini di <strong>San Lazzaro, Ozzano, Castel San Pietro e Bologna est</strong> che non sanno dove finiscono le spese, EffeBi è lo studio che mostra ogni conto online, risponde in fretta e ha le competenze tecniche per lavori, bonus ed energia, con persone che conosci per nome.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1240px;margin-bottom:20px">
+    <div style="background:#fff;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font:600 22px Newsreader,serif">Chiaro</div><div style="font-size:14px;line-height:1.5;color:#4a4740">Conti visibili sul portale, documenti sempre accessibili, nessun gergo.</div></div>
+    <div style="background:#fff;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font:600 22px Newsreader,serif">Pronto</div><div style="font-size:14px;line-height:1.5;color:#4a4740">Tempi di risposta dichiarati e rispettati: è la promessa da misurare.</div></div>
+    <div style="background:#fff;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font:600 22px Newsreader,serif">Competente</div><div style="font-size:14px;line-height:1.5;color:#4a4740">Lavori straordinari, bonus edilizi, energia e CER: il lato tecnico che porta Eniminds.</div></div>
+    <div style="background:#fff;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font:600 22px Newsreader,serif">Vicino</div><div style="font-size:14px;line-height:1.5;color:#4a4740">Studio piccolo (2–5 persone): un volto e un nome, non un centralino.</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;max-width:1240px">
+    <div style="background:#fff;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px">
+      <div style="font:700 12px Manrope;letter-spacing:.06em;color:#7a766c">TONO DI VOCE</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;line-height:1.45">
+        <div style="font-weight:700;color:#3d6b3f">Sì</div><div style="font-weight:700;color:#a3402a">No</div>
+        <div>«Il consuntivo 2026 è online. Le spese sono scese del 4%.»</div><div>«Si comunica che è disponibile la documentazione contabile…»</div>
+        <div>«Ti rispondiamo entro 24 ore lavorative.»</div><div>«Saremo lieti di ricontattarLa quanto prima.»</div>
+        <div>«Cappotto termico: ecco quanto risparmi, conti alla mano.»</div><div>«Soluzioni innovative a 360° per il tuo condominio.»</div>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px">
+      <div style="font:700 12px Manrope;letter-spacing:.06em;color:#7a766c">PAY-OFF: CANDIDATI</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font:500 20px/1.3 Newsreader,serif">
+        <div>Il condominio, finalmente trasparente. <span style="font:500 11px 'JetBrains Mono',monospace;color:#8a5a2b">ATTUALE · CONSIGLIATO</span></div>
+        <div>Conti chiari, risposte rapide.</div>
+        <div>Il tuo condominio, a vista.</div>
+        <div>Casa tua, in buone mani. E in chiaro.</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:20px;max-width:1176px;background:#f7efe0;border-radius:8px;padding:18px 22px;font-size:14px;line-height:1.5"><strong>Decisione da prendere:</strong> propongo <strong>«EffeBi»</strong> come marchio principale, con «Amministrazioni condominiali» come descrittore. Eniminds compare come partner tecnico («in collaborazione con Eniminds»), non nel logo.</div>
+</section>
+
+<section class="dv-turn" id="t1" data-screen-label="03 Logo">
+  <div style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#8a5a2b;margin-bottom:10px">PASSO 3 DI 3 · DIREZIONI DI LOGO</div>
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Tre direzioni: scegline una o mescolale</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Portico: radici bolognesi, caldo e affidabile</div>
+      <div class="dv-card" style="width:520px">
+        <div style="background:#f6f1e9;padding:48px 40px;display:flex;align-items:center;gap:18px">
+          <div style="display:flex;gap:4px;align-items:flex-end">
+            <div style="width:18px;height:40px;background:#b4532f;border-radius:9px 9px 0 0"></div>
+            <div style="width:18px;height:40px;background:#b4532f;border-radius:9px 9px 0 0"></div>
+            <div style="width:18px;height:40px;background:#b4532f;border-radius:9px 9px 0 0"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font:600 44px/0.9 Newsreader,serif;color:#2a211c;letter-spacing:-.01em">EffeBi</div>
+            <div style="font:700 10px Manrope;letter-spacing:.22em;color:#7a5f50">AMMINISTRAZIONI CONDOMINIALI</div>
+          </div>
+        </div>
+        <div style="display:flex">
+          <div style="flex:1;background:#2a211c;padding:22px;display:flex;align-items:center;gap:10px">
+            <div style="display:flex;gap:3px;align-items:flex-end"><div style="width:9px;height:20px;background:#e08a5e;border-radius:5px 5px 0 0"></div><div style="width:9px;height:20px;background:#e08a5e;border-radius:5px 5px 0 0"></div><div style="width:9px;height:20px;background:#e08a5e;border-radius:5px 5px 0 0"></div></div>
+            <div style="font:600 22px Newsreader,serif;color:#f6f1e9">EffeBi</div>
+          </div>
+          <div style="flex:1;background:#b4532f;padding:22px;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:52px;background:#f6f1e9;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:2px"><div style="width:8px;height:18px;background:#b4532f;border-radius:4px 4px 0 0"></div><div style="width:8px;height:18px;background:#b4532f;border-radius:4px 4px 0 0"></div><div style="width:8px;height:18px;background:#b4532f;border-radius:4px 4px 0 0"></div></div>
+          </div>
+        </div>
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:8px">
+            <div style="flex:2;height:44px;background:#b4532f;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">Terracotta #B4532F</div>
+            <div style="flex:1;height:44px;background:#2a211c;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">#2A211C</div>
+            <div style="flex:1;height:44px;background:#f6f1e9;border:1px solid #e6ddd0;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#2a211c">#F6F1E9</div>
+            <div style="flex:1;height:44px;background:#6f7d5c;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">#6F7D5C</div>
+          </div>
+          <div style="font:500 11px 'JetBrains Mono';color:#7a766c">Newsreader (titoli) + Manrope (testi)</div>
+          <div style="font-size:14px;line-height:1.5;color:#4a4740">I tre archi sono i portici e insieme le unità del condominio sotto lo stesso tetto. È la direzione più locale e rassicurante.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Evoluzione: parte dal logo attuale, più sobrio</div>
+      <div class="dv-card" style="width:520px">
+        <div style="background:#faf8f3;padding:48px 40px;display:flex;align-items:center;gap:16px">
+          <div style="width:56px;height:56px;background:#c9a24e;border-radius:6px;display:flex;align-items:center;justify-content:center;font:800 26px Archivo;font-stretch:78%;color:#151515;letter-spacing:-.02em">FB</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="font:800 38px/0.9 Archivo;font-stretch:82%;color:#151515;letter-spacing:-.01em">Studio EffeBi</div>
+            <div style="font:500 12px Archivo;color:#6b665b;letter-spacing:.04em">Amministrazioni condominiali · Bologna est</div>
+          </div>
+        </div>
+        <div style="display:flex">
+          <div style="flex:1;background:#151515;padding:22px;display:flex;align-items:center;gap:10px">
+            <div style="width:30px;height:30px;background:#c9a24e;border-radius:4px;display:flex;align-items:center;justify-content:center;font:800 14px Archivo;font-stretch:78%;color:#151515">FB</div>
+            <div style="font:800 20px Archivo;font-stretch:82%;color:#fff">Studio EffeBi</div>
+          </div>
+          <div style="flex:1;background:#c9a24e;padding:22px;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:52px;background:#151515;border-radius:12px;display:flex;align-items:center;justify-content:center;font:800 22px Archivo;font-stretch:78%;color:#c9a24e">FB</div>
+          </div>
+        </div>
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:8px">
+            <div style="flex:2;height:44px;background:#c9a24e;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#151515">Ocra #C9A24E</div>
+            <div style="flex:1;height:44px;background:#151515;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">#151515</div>
+            <div style="flex:1;height:44px;background:#faf8f3;border:1px solid #e6e1d4;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#151515">#FAF8F3</div>
+            <div style="flex:1;height:44px;background:#4b6a86;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">#4B6A86</div>
+          </div>
+          <div style="font:500 11px 'JetBrains Mono';color:#7a766c">Archivo (titoli e testi)</div>
+          <div style="font-size:14px;line-height:1.5;color:#4a4740">Tiene il quadrato ocra che già conosci e lo sostituisce alla casa con il monogramma FB. Più luce e un blu di supporto per togliere l'aria «da lusso». È il cambiamento più graduale.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Facciata trasparente: digitale, chiaro, moderno</div>
+      <div class="dv-card" style="width:520px">
+        <div style="background:#f4f5f2;padding:48px 40px;display:flex;align-items:center;gap:18px">
+          <div style="display:grid;grid-template-columns:repeat(3,14px);gap:4px">
+            <div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div><div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div><div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div>
+            <div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div><div style="width:14px;height:14px;background:#e8873a;border-radius:2px"></div><div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div>
+            <div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div><div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div><div style="width:14px;height:14px;border:2px solid #1d2a3a;box-sizing:border-box;border-radius:2px"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font:800 44px/0.9 'Schibsted Grotesk';color:#1d2a3a;letter-spacing:-.035em">effebi</div>
+            <div style="font:600 11px 'Schibsted Grotesk';color:#5a6675;letter-spacing:.02em">amministrazioni condominiali</div>
+          </div>
+        </div>
+        <div style="display:flex">
+          <div style="flex:1;background:#1d2a3a;padding:22px;display:flex;align-items:center;gap:10px">
+            <div style="display:grid;grid-template-columns:repeat(3,7px);gap:2px"><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;background:#e8873a"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div></div>
+            <div style="font:800 22px 'Schibsted Grotesk';color:#f4f5f2;letter-spacing:-.03em">effebi</div>
+          </div>
+          <div style="flex:1;background:#e8873a;padding:22px;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:52px;background:#1d2a3a;border-radius:12px;display:flex;align-items:center;justify-content:center"><div style="display:grid;grid-template-columns:repeat(3,7px);gap:2px"><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;background:#e8873a"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div><div style="width:7px;height:7px;border:1.5px solid #f4f5f2;box-sizing:border-box"></div></div></div>
+          </div>
+        </div>
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:8px">
+            <div style="flex:2;height:44px;background:#1d2a3a;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">Notte #1D2A3A</div>
+            <div style="flex:1;height:44px;background:#e8873a;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#1d2a3a">#E8873A</div>
+            <div style="flex:1;height:44px;background:#f4f5f2;border:1px solid #e1e3de;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#1d2a3a">#F4F5F2</div>
+            <div style="flex:1;height:44px;background:#5aa37a;border-radius:4px;padding:6px;font:500 10px 'JetBrains Mono';color:#fff">#5AA37A</div>
+          </div>
+          <div style="font:500 11px 'JetBrains Mono';color:#7a766c">Schibsted Grotesk (titoli e testi)</div>
+          <div style="font-size:14px;line-height:1.5;color:#4a4740">La facciata vista da fuori: ogni finestra è un appartamento e quella accesa è il tuo, sempre visibile. Racconta trasparenza, portale online ed energia. È la direzione più innovativa.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="dv-next">Prossimi passi, scrivimi ad esempio: «vado con <a class="dv-oid" href="#1a">1a</a>» · «il simbolo di <a class="dv-oid" href="#1c">1c</a> con i colori di <a class="dv-oid" href="#1a">1a</a>» · «confermo EffeBi come nome e il pay-off attuale». Poi preparo il brandbook completo: varianti del logo, regole d'uso, biglietto da visita, slide, post social e firma email.</p>
+</section>
+</x-dc>
+</body>
+</html>

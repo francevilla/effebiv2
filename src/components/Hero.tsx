@@ -35,6 +35,7 @@ export function Hero() {
           fetchPriority="high"
           decoding="async"
           data-fx="tilt"
+          sizes="(max-width: 768px) 100vw, 480px"
           className="arch block aspect-[4/5] w-full object-cover"
         />
         <figure className="absolute -left-6 bottom-8 m-0 max-w-[240px] rounded-lg bg-ink p-5 text-small text-bg">

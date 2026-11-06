@@ -28,6 +28,7 @@ export function Footer() {
           <div className="flex flex-col gap-2.5 text-[15px]">
             <p className={head}>Studio</p>
             <a href={CONTACT.emailHref} className={link}>{CONTACT.email}</a>
+            <a href={CONTACT.phoneHref} className={link}>{CONTACT.phone}</a>
             <span>{CONTACT.street}, {CONTACT.city}</span>
             <span>{CONTACT.hours}</span>
           </div>

@@ -5,6 +5,8 @@ export const CONTACT = {
   formAnchor: "#form-contatto",
   email: "info@effebiamministrazioni.it",
   emailHref: `mailto:info@effebiamministrazioni.it?subject=${encodeURIComponent("Richiesta preventivo amministrazione condominiale")}`,
+  phone: "0510418231",
+  phoneHref: "tel:+390510418231",
   street: "Via Emilia 168",
   city: "40068 San Lazzaro di Savena (BO)",
   mapsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Via Emilia 168, 40068 San Lazzaro di Savena BO")}`,

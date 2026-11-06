@@ -58,6 +58,7 @@ export function Contact() {
           />
           <address className="flex flex-col gap-1.5 text-[16px] not-italic leading-[1.6]">
             <a href={CONTACT.emailHref} className="font-bold">{CONTACT.email}</a>
+            <a href={CONTACT.phoneHref} className="font-bold text-accent">{CONTACT.phone}</a>
             <span>{CONTACT.street} · {CONTACT.city}</span>
             <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="text-small">Apri in mappa</a>
             <span className="text-body">{CONTACT.hours}</span>

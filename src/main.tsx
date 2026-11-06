@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "@fontsource/newsreader/500.css";
-import "@fontsource/newsreader/500-italic.css";
-import "@fontsource/newsreader/600.css";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/500.css";
-import "@fontsource/manrope/700.css";
+import "@fontsource/newsreader/latin-500.css";
+import "@fontsource/newsreader/latin-500-italic.css";
+import "@fontsource/newsreader/latin-600.css";
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-700.css";
 import "./index.css";
 import App from "./App";
 

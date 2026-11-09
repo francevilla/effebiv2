@@ -29,7 +29,16 @@ export const AREAS = [
   "Castenaso",
   "Pianoro",
   "Casalecchio di Reno",
+  "Bologna Est",
 ];
+
+/** Aree con una pagina dedicata in public/ (collegamento diretto per la SEO locale). */
+export const ZONE_PAGES: Record<string, string> = {
+  "San Lazzaro di Savena": "/san-lazzaro.html",
+  "Ozzano dell'Emilia": "/ozzano.html",
+  Pianoro: "/pianoro.html",
+  "Bologna Est": "/bologna-est.html",
+};
 
 /** Web3Forms: chiave di invio del modulo. */
 export const WEB3FORMS_ACCESS_KEY = "b2d6d883-85e1-4d93-9811-47e65cb0a9b2";

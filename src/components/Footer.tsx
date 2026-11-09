@@ -1,4 +1,4 @@
-import { AREAS, BRAND, CONTACT, CONTAINER, LEGAL_LINKS, LISTINGS } from "@/lib/constants";
+import { AREAS, BRAND, CONTACT, CONTAINER, LEGAL_LINKS, LISTINGS, ZONE_PAGES } from "@/lib/constants";
 import { Logo } from "./ui/Logo";
 
 const CREDITS = [
@@ -34,7 +34,18 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-2.5 text-[15px]">
             <p className={head}>Zone servite</p>
-            <p className="m-0 leading-[1.6]">{AREAS.join(" · ")}</p>
+            <div className="flex flex-wrap gap-2">
+              {AREAS.map((area) => {
+                const href = ZONE_PAGES[area];
+                return href ? (
+                  <a key={area} href={href} className={link}>
+                    {area}
+                  </a>
+                ) : (
+                  <span key={area}>{area}</span>
+                );
+              })}
+            </div>
           </div>
           <nav aria-label="Informazioni legali" className="flex flex-col gap-2.5 text-[15px]">
             <p className={head}>Informazioni legali</p>

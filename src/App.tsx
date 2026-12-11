@@ -14,6 +14,7 @@ import { Footer } from "./components/Footer";
 import { MobileCTA } from "./components/MobileCTA";
 import { PorticoIntro } from "./components/PorticoIntro";
 import { ScrollFx } from "./components/ScrollFx";
+import { SeasonalSnow } from "./components/SeasonalSnow";
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
       <Footer />
       <MobileCTA />
       <ScrollFx />
+      <SeasonalSnow />
     </MotionConfig>
   );
 }
